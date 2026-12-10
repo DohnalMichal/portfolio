@@ -21,6 +21,15 @@ const textOf = (node: Element) =>
 
 const TITLE = /title="([^"]*)"/;
 
+/** `tsx` for a ```tsx fence (react-markdown sets `className="language-tsx"`). */
+const languageOf = (code: Element) => {
+  const classes = code.properties.className;
+  const name = Array.isArray(classes)
+    ? classes.map(String).find((c) => c.startsWith("language-"))
+    : undefined;
+  return /^language-(\w+)/.exec(name ?? "")?.[1];
+};
+
 function imageFrom(images: ArticleImages, src: unknown): StaticImageData {
   const image = typeof src === "string" ? images[src] : undefined;
   if (!image) {
@@ -69,40 +78,22 @@ function componentsFor(images: ArticleImages): Components {
         </div>
       );
     },
-    // ```terminal title="…" renders as a terminal window, not a code block.
+    // A fence renders as a window in place of the typography <pre>:
+    // ```terminal as a terminal session, any other language as a code block.
+    // Its title comes from the fence's meta, e.g. ```tsx title="example.tsx".
+    // (Inline code needs no override: react-markdown renders a plain <code>.)
     pre({ node, children, ...props }) {
       const code = node?.children[0];
-      if (
-        code?.type === "element" &&
-        code.tagName === "code" &&
-        Array.isArray(code.properties.className) &&
-        code.properties.className.includes("language-terminal")
-      ) {
-        const title = TITLE.exec(code.data?.meta ?? "")?.[1];
-        return (
-          <Terminal code={textOf(code).replace(/\n$/, "")} title={title} />
-        );
+      if (code?.type !== "element" || code.tagName !== "code") {
+        return <pre {...props}>{children}</pre>;
       }
-      return <pre {...props}>{children}</pre>;
-    },
-    code({ className, children, node: _node, ...props }) {
-      const match = /language-(\w+)/.exec(className || "");
-
-      if (!match) {
-        // Inline code — no language class present
-        return (
-          <code className={className} {...props}>
-            {children}
-          </code>
-        );
-      }
-
-      // Fenced code block — always has a language-xxx className
-      return (
-        <CodeBlock
-          language={match[1]}
-          code={String(children).replace(/\n$/, "")}
-        />
+      const text = textOf(code).replace(/\n$/, "");
+      const title = TITLE.exec(code.data?.meta ?? "")?.[1];
+      const language = languageOf(code);
+      return language === "terminal" ? (
+        <Terminal code={text} title={title} />
+      ) : (
+        <CodeBlock code={text} language={language ?? "text"} title={title} />
       );
     },
   };

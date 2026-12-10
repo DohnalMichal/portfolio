@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { type HighlightedLine, highlight } from "@/lib/highlight";
-import { CopyButton } from "./CopyButton";
+import { WindowFrame } from "./WindowFrame";
 
 type Block =
   | { kind: "command"; text: string }
@@ -94,10 +94,7 @@ const Highlighted = ({ lines }: { lines: HighlightedLine[] }) =>
     </Line>
   ));
 
-/**
- * A terminal window for prompts and agent sessions, rendered on the server.
- * Only the copy button hydrates.
- */
+/** A terminal window for prompts and agent sessions, rendered on the server. */
 export const Terminal = async ({
   code,
   title,
@@ -115,23 +112,11 @@ export const Terminal = async ({
   );
 
   return (
-    <figure
-      aria-label={title ? undefined : "Terminal"}
-      className="not-prose my-10 overflow-hidden rounded-xl border border-gray-700 bg-[#1d1f21] shadow-2xl shadow-black/50 lg:-mx-20"
+    <WindowFrame
+      title={title}
+      label={title ?? "Terminal"}
+      copyText={copyText(blocks)}
     >
-      <div className="grid grid-cols-[4rem_1fr_4rem] items-center border-b border-gray-700/80 bg-gray-800/80 px-4 py-2.5">
-        <div aria-hidden="true" className="flex gap-2">
-          <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-          <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
-          <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-        </div>
-        <figcaption className="truncate text-center font-mono text-xs text-gray-400">
-          {title}
-        </figcaption>
-        <div className="flex justify-end">
-          <CopyButton code={copyText(blocks)} />
-        </div>
-      </div>
       <pre className="overflow-x-auto p-4 font-mono text-[0.8125rem] leading-6 text-gray-400 sm:p-5 sm:text-sm">
         <code>
           {blocks.map((block, i) => {
@@ -196,6 +181,6 @@ export const Terminal = async ({
           })}
         </code>
       </pre>
-    </figure>
+    </WindowFrame>
   );
 };

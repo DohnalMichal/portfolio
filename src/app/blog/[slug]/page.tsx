@@ -1,9 +1,9 @@
-import { format } from "date-fns";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { Markdown } from "@/components/Markdown";
 import { ARTICLES, getArticleBySlug } from "@/data/articles";
+import { formatDate } from "@/lib/date";
 import { AUTHOR_NAME, pageMetadata, SITE_URL } from "@/lib/site";
 
 type ArticlePageProps = {
@@ -69,7 +69,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       />
       <div className="mx-auto max-w-2xl px-8 py-16">
         <small className="border-l border-gray-500 pl-2 text-gray-500">
-          <time dateTime={date}>{format(new Date(date), "MMMM do yyyy")}</time>
+          <time dateTime={date}>{formatDate(date)}</time>
         </small>
 
         <article className="prose prose-invert mt-8">

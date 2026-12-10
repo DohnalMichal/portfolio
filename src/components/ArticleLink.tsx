@@ -1,5 +1,5 @@
-import { format } from "date-fns";
 import Link from "next/link";
+import { formatDate } from "@/lib/date";
 
 type ArticleLinkProps = {
   href: string;
@@ -21,7 +21,7 @@ export const ArticleLink = ({
     />
     <div className="relative z-50">
       <small className="border-l border-gray-500 pl-2 text-gray-500">
-        <time dateTime={date}>{format(new Date(date), "MMMM do yyyy")}</time>
+        <time dateTime={date}>{formatDate(date)}</time>
       </small>
 
       <h2 className="mt-4 text-lg font-bold text-gray-100">{title}</h2>
