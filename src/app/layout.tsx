@@ -6,17 +6,24 @@ import { Inter } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import {
+  AUTHOR_NAME,
+  DEFAULT_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Michal Dohnal",
-  description: "My projects, skills, and work experience.",
-  applicationName: "Michal Dohnal's Portfolio",
+  metadataBase: new URL(SITE_URL),
+  title: { default: AUTHOR_NAME, template: `%s | ${AUTHOR_NAME}` },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
   keywords: ["portfolio", "frontend", "developer"],
-  authors: [{ name: "Michal Dohnal", url: "https://www.michaldohnal.dev/" }],
-  creator: "Michal Dohnal",
-  publisher: "Michal Dohnal",
+  authors: [{ name: AUTHOR_NAME, url: `${SITE_URL}/` }],
+  creator: AUTHOR_NAME,
+  publisher: AUTHOR_NAME,
   manifest: "./manifest.json",
   icons: {
     icon: [
@@ -43,20 +50,10 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: "https://www.michaldohnal.dev/",
-    title: "Michal Dohnal",
-    siteName: "Michal Dohnal's Portfolio",
-    description: "My projects, skills, and work experience.",
+    siteName: SITE_NAME,
     locale: "en_US",
-    images: [
-      {
-        url: "/me.jpeg",
-        width: 2079,
-        height: 2079,
-        alt: "Michal Dohnal's Portfolio",
-      },
-    ],
   },
+  twitter: { card: "summary_large_image" },
   other: {
     "msapplication-TileColor": "#111827",
     "msapplication-TileImage": "/favicon/ms-icon-144x144.png",

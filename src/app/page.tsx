@@ -1,8 +1,53 @@
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { ProjectsCards } from "@/components/ProjectsCards";
 import { TypewriterRotating } from "@/components/TypeWriterEffect";
 import { WorkExperience } from "@/components/WorkExperience";
 import { PROJECTS } from "@/data/projects";
 import { WORK_EXPERIENCE_ITEMS } from "@/data/workExperience";
+import {
+  AUTHOR_NAME,
+  DEFAULT_DESCRIPTION,
+  pageMetadata,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_LINKS,
+} from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  description: DEFAULT_DESCRIPTION,
+  path: "/",
+});
+
+const currentRole = WORK_EXPERIENCE_ITEMS[0];
+
+const PERSON = {
+  "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
+  name: AUTHOR_NAME,
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/me.jpeg`,
+  jobTitle: currentRole.role,
+  worksFor: { "@type": "Organization", name: currentRole.company },
+  knowsAbout: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+  sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github],
+};
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    PERSON,
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: SITE_NAME,
+      description: DEFAULT_DESCRIPTION,
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
+  ],
+};
 
 const STABLE_WORDS = [
   { text: "I" },
@@ -21,6 +66,7 @@ const ROTATING_WORDS = [
 export default function Home() {
   return (
     <main id="main-content" className="min-h-screen antialiased">
+      <JsonLd data={STRUCTURED_DATA} />
       <div className="mx-auto mt-10 max-w-5xl px-8 md:mt-20">
         <TypewriterRotating
           className="min-h-12 text-gray-100 md:min-h-20 lg:min-h-24"

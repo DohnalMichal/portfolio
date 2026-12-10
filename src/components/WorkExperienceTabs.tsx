@@ -1,0 +1,98 @@
+"use client";
+
+import { type ReactNode, useId, useRef, useState } from "react";
+
+type Tab = { company: string; logo: ReactNode; panel: ReactNode };
+
+/** ARIA tabs (APG pattern): roving tabindex, arrow/Home/End keys. */
+export const WorkExperienceTabs = ({
+  tabs,
+  meteor,
+}: {
+  tabs: Tab[];
+  meteor: ReactNode;
+}) => {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const id = useId();
+  const tabId = (index: number) => `${id}-tab-${index}`;
+  const panelId = (index: number) => `${id}-panel-${index}`;
+
+  const handleTabKeyDown = (e: React.KeyboardEvent, index: number) => {
+    let newIndex: number | null = null;
+
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      newIndex = (index + 1) % tabs.length;
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      newIndex = (index - 1 + tabs.length) % tabs.length;
+    } else if (e.key === "Home") {
+      newIndex = 0;
+    } else if (e.key === "End") {
+      newIndex = tabs.length - 1;
+    }
+
+    if (newIndex !== null) {
+      e.preventDefault();
+      setSelectedIndex(newIndex);
+      tabRefs.current[newIndex]?.focus();
+    }
+  };
+
+  return (
+    <div className="mx-auto mt-12 flex max-w-2xl flex-col space-y-4 md:flex-row md:space-x-2 md:space-y-0">
+      <div
+        role="tablist"
+        aria-label="Work experience"
+        aria-orientation="vertical"
+        className="relative flex flex-row gap-2 overflow-x-auto md:flex-col md:overflow-x-visible"
+      >
+        {meteor}
+
+        {tabs.map((tab, index) => (
+          <div key={tab.company} role="none" className="group relative block">
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 block h-full w-full rounded-md bg-gray-800 opacity-0 transition-opacity delay-200 duration-150 group-hover:opacity-100 group-hover:delay-0"
+            />
+            <div className="relative">
+              <button
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
+                type="button"
+                role="tab"
+                id={tabId(index)}
+                aria-selected={selectedIndex === index}
+                aria-controls={panelId(index)}
+                tabIndex={selectedIndex === index ? 0 : -1}
+                className={`group relative z-20 flex w-full min-w-28 cursor-pointer flex-row items-center gap-3 space-x-2 rounded-md px-4 py-2 text-left text-gray-300${selectedIndex === index ? " bg-gray-800" : ""}`}
+                onClick={() => setSelectedIndex(index)}
+                onKeyDown={(e) => handleTabKeyDown(e, index)}
+              >
+                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-gray-700 to-gray-800">
+                  {tab.logo}
+                </div>
+                {tab.company}
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {tabs.map((tab, index) => (
+        <div
+          key={tab.company}
+          id={panelId(index)}
+          role="tabpanel"
+          aria-labelledby={tabId(index)}
+          hidden={selectedIndex !== index}
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: tabpanel with only static content should be focusable per ARIA APG tabs pattern
+          tabIndex={0}
+          className="flex-1 animate-fade-in md:pl-10"
+        >
+          {tab.panel}
+        </div>
+      ))}
+    </div>
+  );
+};

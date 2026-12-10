@@ -1,9 +1,8 @@
-import { motion, useReducedMotion } from "framer-motion";
 import { useId } from "react";
 
 type MeteorProps = {
   /**
-   * Delay before each shooting cycle (in seconds)
+   * Delay before the first shooting cycle (in seconds)
    * @default 5
    */
   delay?: number;
@@ -18,20 +17,13 @@ type MeteorProps = {
   height?: number;
 };
 
+/**
+ * Same scale trick as BackgroundBeams: animating x1/x2/y1/y2 from 0 to
+ * (100%, 95%, 100%, 75%) with one timing equals scaling the final gradient
+ * vector from 0 to 1. SMIL, no JavaScript; static line for reduced motion.
+ */
 const MeteorLine = ({ delay = 5, duration = 3, height = 220 }: MeteorProps) => {
   const gradientId = useId();
-  const prefersReducedMotion = useReducedMotion();
-  const PATH = `M0.5 0 L0.5 ${height}`;
-
-  if (prefersReducedMotion) {
-    return (
-      <div
-        aria-hidden="true"
-        className="absolute -left-6 w-px bg-zinc-800"
-        style={{ height }}
-      />
-    );
-  }
 
   return (
     <div
@@ -45,39 +37,37 @@ const MeteorLine = ({ delay = 5, duration = 3, height = 220 }: MeteorProps) => {
         viewBox={`0 0 1 ${height}`}
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="absolute"
+        className="absolute motion-reduce:hidden"
       >
         <defs>
-          <motion.linearGradient
+          <linearGradient
             id={gradientId}
             gradientUnits="userSpaceOnUse"
-            initial={{
-              x1: "0%",
-              x2: "0%",
-              y1: "0%",
-              y2: "0%",
-            }}
-            animate={{
-              x1: ["0%", "100%"],
-              x2: ["0%", "95%"],
-              y1: ["0%", "100%"],
-              y2: ["0%", "75%"],
-            }}
-            transition={{
-              duration,
-              ease: "easeInOut",
-              repeat: Infinity,
-              delay,
-            }}
+            x1="100%"
+            x2="95%"
+            y1="100%"
+            y2="75%"
+            gradientTransform="scale(0)"
           >
+            <animateTransform
+              attributeName="gradientTransform"
+              type="scale"
+              values="0;1"
+              keyTimes="0;1"
+              calcMode="spline"
+              keySplines="0.42 0 0.58 1"
+              dur={`${duration}s`}
+              begin={`${delay}s`}
+              repeatCount="indefinite"
+            />
             <stop stopColor="#18CCFC" stopOpacity="0" />
             <stop stopColor="#18CCFC" />
             <stop offset="32.5%" stopColor="#6344F5" />
             <stop offset="100%" stopColor="#AE48FF" stopOpacity="0" />
-          </motion.linearGradient>
+          </linearGradient>
         </defs>
-        <motion.path
-          d={PATH}
+        <path
+          d={`M0.5 0 L0.5 ${height}`}
           stroke={`url(#${gradientId})`}
           strokeOpacity="1"
           strokeLinecap="round"

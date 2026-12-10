@@ -2,7 +2,7 @@ import ReactMarkdown, { type Components } from "react-markdown";
 import { CodeBlock } from "./CodeBlock";
 
 const MARKDOWN_COMPONENTS: Components = {
-  code({ className, children, ...props }) {
+  code({ className, children, node: _node, ...props }) {
     const match = /language-(\w+)/.exec(className || "");
 
     if (!match) {
@@ -18,7 +18,6 @@ const MARKDOWN_COMPONENTS: Components = {
     return (
       <CodeBlock
         language={match[1]}
-        filename=""
         code={String(children).replace(/\n$/, "")}
       />
     );

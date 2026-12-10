@@ -1,20 +1,22 @@
-import { LINKS } from "@/data/links";
+import { getImageProps } from "next/image";
 import Link from "next/link";
-import Image from "next/image";
-import { Icon } from "./Icon";
 import { siGithub, siLinkedin } from "simple-icons";
+import { LINKS } from "@/data/links";
+import { SOCIAL_LINKS } from "@/lib/site";
+import { Icon } from "./Icon";
 
 export const Footer = () => {
+  const { props: photo } = getImageProps({
+    src: "/me.jpeg",
+    width: 30,
+    height: 30,
+    alt: "Michal Dohnal",
+  });
   return (
     <footer className="row-start-3 mt-20 flex flex-col flex-wrap items-center justify-center gap-6 pb-20">
       <div className="flex flex-row gap-4">
-        <Image
-          src="/me.jpeg"
-          width={30}
-          height={30}
-          className="rounded-full"
-          alt="Michal Dohnal"
-        />
+        {/* biome-ignore lint/performance/noImgElement: props come from next/image getImageProps */}
+        <img {...photo} alt={photo.alt} className="rounded-full" />
         <span className="font-inter text-xl font-bold text-white">
           Michal Dohnal
         </span>
@@ -35,7 +37,7 @@ export const Footer = () => {
       </p>
       <div className="flex gap-6">
         <Link
-          href="https://www.linkedin.com/in/michal-dohnal/"
+          href={SOCIAL_LINKS.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           className="text-gray-400 hover:text-gray-300"
@@ -43,7 +45,7 @@ export const Footer = () => {
           <Icon icon={siLinkedin} size={24} />
         </Link>
         <Link
-          href="https://github.com/DohnalMichal"
+          href={SOCIAL_LINKS.github}
           target="_blank"
           rel="noopener noreferrer"
           className="text-gray-400 hover:text-gray-300"

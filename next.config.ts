@@ -2,12 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
-  experimental: {
-    optimizePackageImports: [
-      "lucide-react",
-      "@tabler/icons-react",
-      "framer-motion",
-    ],
+  images: {
+    formats: ["image/avif", "image/webp"],
   },
 };
 

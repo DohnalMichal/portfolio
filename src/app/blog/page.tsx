@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
 import { ArticleLink } from "@/components/ArticleLink";
 import { ARTICLES, type Article } from "@/data/articles";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Blog",
+  description:
+    "Articles about frontend development: JavaScript operator precedence, CSS flex layouts, and other things I learned while building for the web.",
+  path: "/blog",
+});
 
 const sortByDate = (a: Article, b: Article): number => {
   return new Date(b.date).getTime() - new Date(a.date).getTime();
@@ -7,7 +16,7 @@ const sortByDate = (a: Article, b: Article): number => {
 
 export default function BlogPage() {
   return (
-    <main className="min-h-screen antialiased">
+    <main id="main-content" className="min-h-screen antialiased">
       <div className="relative mx-auto flex max-w-5xl flex-col justify-start px-8 md:mt-20">
         <h1 className="text-left font-bold text-gray-100 sm:text-xl md:text-4xl lg:h-24 lg:text-5xl">
           Blog

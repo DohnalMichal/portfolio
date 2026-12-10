@@ -1,5 +1,4 @@
 import type { Config } from "tailwindcss";
-import flattenColorPalette from "tailwindcss/lib/util/flattenColorPalette";
 import typography from "@tailwindcss/typography";
 
 const config: Config = {
@@ -48,26 +47,15 @@ const config: Config = {
         background: "var(--background)",
         foreground: "var(--foreground)",
       },
+      keyframes: {
+        "fade-in": { from: { opacity: "0" } },
+      },
+      animation: {
+        "fade-in": "fade-in 0.2s ease-out",
+      },
     },
   },
-  plugins: [addVariablesForColors, typography],
+  plugins: [typography],
 };
-
-function addVariablesForColors({
-  addBase,
-  theme,
-}: {
-  addBase: (base: Record<string, Record<string, string>>) => void;
-  theme: (path: string) => Record<string, string>;
-}) {
-  const allColors = flattenColorPalette(theme("colors"));
-  const newVars: Record<string, string> = Object.fromEntries(
-    Object.entries(allColors).map(([key, val]) => [`--${key}`, String(val)]),
-  );
-
-  addBase({
-    ":root": newVars,
-  });
-}
 
 export default config;

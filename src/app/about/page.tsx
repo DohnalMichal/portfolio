@@ -1,10 +1,37 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { siGithub, siLinkedin } from "simple-icons";
 import { Icon } from "@/components/Icon";
+import { JsonLd } from "@/components/JsonLd";
 import { Timeline } from "@/components/Timeline";
 import { TypewriterRotating } from "@/components/TypeWriterEffect";
 import { TIMELINE_DATA } from "@/data/timeline";
+import { AUTHOR_NAME, pageMetadata, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
+
+const DESCRIPTION =
+  "About Michal Dohnal, a Frontend Developer: how I started programming, my education, my career so far, and what I do outside of coding.";
+
+export const metadata: Metadata = pageMetadata({
+  title: "About",
+  description: DESCRIPTION,
+  path: "/about",
+});
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: `${SITE_URL}/about`,
+  name: `About ${AUTHOR_NAME}`,
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${SITE_URL}/#person`,
+    name: AUTHOR_NAME,
+    url: `${SITE_URL}/`,
+    image: `${SITE_URL}/me.jpeg`,
+    sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github],
+  },
+};
 
 const STABLE_WORDS = [
   { text: "Hi!" },
@@ -18,8 +45,18 @@ const STABLE_WORDS = [
 ];
 
 export default function AboutPage() {
+  // Above the fold on mobile (order-first), so it loads eagerly.
+  const { props: photo } = getImageProps({
+    src: "/me.jpeg",
+    width: 200,
+    height: 200,
+    alt: "Michal Dohnal",
+    loading: "eager",
+    fetchPriority: "high",
+  });
   return (
-    <main className="min-h-screen antialiased">
+    <main id="main-content" className="min-h-screen antialiased">
+      <JsonLd data={STRUCTURED_DATA} />
       <div className="relative mx-auto flex max-w-5xl flex-col justify-between space-y-10 px-8 md:mt-20 md:flex-row md:space-x-10 md:space-y-0">
         <div className="flex flex-col text-sm leading-loose tracking-wide text-gray-300 md:text-base">
           <TypewriterRotating
@@ -67,16 +104,11 @@ export default function AboutPage() {
         </div>
 
         <div className="order-first md:order-last">
-          <Image
-            src="/me.jpeg"
-            width={200}
-            height={200}
-            alt="Michal Dohnal"
-            className="rounded-2xl"
-          />
+          {/* biome-ignore lint/performance/noImgElement: props come from next/image getImageProps */}
+          <img {...photo} alt={photo.alt} className="rounded-2xl" />
           <div className="mt-4 flex flex-row justify-start space-x-4 md:justify-center">
             <Link
-              href="https://www.linkedin.com/in/michal-dohnal/"
+              href={SOCIAL_LINKS.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-gray-300"
@@ -84,7 +116,7 @@ export default function AboutPage() {
               <Icon icon={siLinkedin} size={24} />
             </Link>
             <Link
-              href="https://github.com/DohnalMichal"
+              href={SOCIAL_LINKS.github}
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-gray-300"

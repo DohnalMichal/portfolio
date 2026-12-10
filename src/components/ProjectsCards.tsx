@@ -1,12 +1,8 @@
-"use client";
-
-import { cn } from "@/utils/cn";
-import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { type ReactNode, useState } from "react";
+import type { ReactNode } from "react";
 import { type SimpleIcon, siGithub } from "simple-icons/icons";
+import { cn } from "@/utils/cn";
 import { Icon } from "./Icon";
-import { Link as LinkIcon } from "lucide-react";
 
 type Item = {
   title: string;
@@ -19,95 +15,96 @@ type Item = {
 type Props = {
   items: Item[];
   className?: string;
+  /** Heading level for card titles, so the page outline never skips a level. */
+  headingLevel?: "h2" | "h3";
 };
 
-export const ProjectsCards = ({ items, className }: Props) => {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+export const ProjectsCards = ({
+  items,
+  className,
+  headingLevel: Heading = "h3",
+}: Props) => (
+  <div
+    className={cn(
+      "grid grid-cols-1 py-10 md:grid-cols-2 lg:grid-cols-3",
+      className,
+    )}
+  >
+    {items.map((item) => (
+      <div
+        key={item.title}
+        role="none"
+        className="group relative block h-full w-full p-2"
+      >
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 block h-full w-full rounded-3xl bg-gray-700/[0.8] opacity-0 transition-opacity delay-200 duration-150 group-hover:opacity-100 group-hover:delay-0"
+        />
+        <Card>
+          <div className="flex h-full flex-col justify-between">
+            <div>
+              <Heading className="mt-4 font-bold tracking-wide text-gray-100">
+                {item.title}
+              </Heading>
 
-  return (
-    <div
-      className={cn(
-        "grid grid-cols-1 py-10 md:grid-cols-2 lg:grid-cols-3",
-        className,
-      )}
-    >
-      {items.map((item, idx) => (
-        <div
-          key={item.title}
-          role="none"
-          className="group relative block h-full w-full p-2"
-          onMouseEnter={() => setHoveredIndex(idx)}
-          onMouseLeave={() => setHoveredIndex(null)}
-        >
-          <AnimatePresence>
-            {hoveredIndex === idx && (
-              <motion.span
-                className="absolute inset-0 block h-full w-full rounded-3xl bg-gray-700/[0.8]"
-                layoutId="projects-hover"
-                initial={{ opacity: 0 }}
-                animate={{
-                  opacity: 1,
-                  transition: { duration: 0.15 },
-                }}
-                exit={{
-                  opacity: 0,
-                  transition: { duration: 0.15, delay: 0.2 },
-                }}
-              />
-            )}
-          </AnimatePresence>
-          <Card>
-            <div className="flex h-full flex-col justify-between">
-              <div>
-                <h3 className="mt-4 font-bold tracking-wide text-gray-100">
-                  {item.title}
-                </h3>
-
-                <p className="mt-8 text-sm leading-relaxed tracking-wide text-gray-400">
-                  {item.description}
-                </p>
-                <div className="mt-4 flex flex-row gap-2">
-                  {item.icons.map((tech) => (
-                    <Icon
-                      key={tech.title}
-                      icon={tech}
-                      size={16}
-                      className="text-gray-400"
-                    />
-                  ))}
-                </div>
+              <p className="mt-8 text-sm leading-relaxed tracking-wide text-gray-400">
+                {item.description}
+              </p>
+              <div className="mt-4 flex flex-row gap-2">
+                {item.icons.map((tech) => (
+                  <Icon
+                    key={tech.title}
+                    icon={tech}
+                    size={16}
+                    className="text-gray-400"
+                  />
+                ))}
               </div>
-              <div>
-                {item.link && (
-                  <Link
-                    href={item.link}
-                    aria-label={`${item.title} — view live (opens in new tab)`}
-                    className="group flex max-w-fit flex-row items-center gap-2 pt-8 text-sm text-gray-400 hover:text-gray-500"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <LinkIcon size={16} aria-hidden="true" />
-                    <span aria-hidden="true">View live</span>
-                  </Link>
-                )}
+            </div>
+            <div>
+              {item.link && (
                 <Link
-                  href={item.github}
-                  aria-label={`${item.title} — view source on GitHub (opens in new tab)`}
-                  className="group flex max-w-fit flex-row items-center gap-2 pt-2 text-sm text-gray-400 hover:text-gray-500"
+                  href={item.link}
+                  aria-label={`${item.title} — view live (opens in new tab)`}
+                  className="group flex max-w-fit flex-row items-center gap-2 pt-8 text-sm text-gray-400 hover:text-gray-500"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Icon icon={siGithub} size={16} decorative />
-                  <span aria-hidden="true">View source</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                  </svg>
+                  <span aria-hidden="true">View live</span>
                 </Link>
-              </div>
+              )}
+              <Link
+                href={item.github}
+                aria-label={`${item.title} — view source on GitHub (opens in new tab)`}
+                className="group flex max-w-fit flex-row items-center gap-2 pt-2 text-sm text-gray-400 hover:text-gray-500"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon icon={siGithub} size={16} decorative />
+                <span aria-hidden="true">View source</span>
+              </Link>
             </div>
-          </Card>
-        </div>
-      ))}
-    </div>
-  );
-};
+          </div>
+        </Card>
+      </div>
+    ))}
+  </div>
+);
 
 export const Card = ({
   className,

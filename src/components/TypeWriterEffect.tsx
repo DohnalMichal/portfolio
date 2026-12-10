@@ -1,7 +1,4 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
-import { type JSX, useEffect, useState } from "react";
+import type { JSX } from "react";
 import { cn } from "@/utils/cn";
 
 interface WordConfig {
@@ -36,9 +33,23 @@ interface TypewriterProps {
   asElement?: keyof JSX.IntrinsicElements;
 }
 
+const pct = (ms: number, total: number) =>
+  `${((ms / total) * 100).toFixed(4)}%`;
+
+const cssString = (text: string) =>
+  `"${text.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+
+/**
+ * CSS-only typewriter. The stable sentence is in the server HTML and each
+ * character is revealed by a one-shot `display` keyframe; rotating words are
+ * typed and deleted by stepping `content` keyframes. Every change happens at
+ * exactly the moment the old setTimeout loop made it. No JavaScript runs. Screen readers and crawlers get the
+ * sentence once via a visually hidden copy; prefers-reduced-motion shows the
+ * finished text without a cursor, as before.
+ */
 export const TypewriterRotating = ({
   stableWords,
-  rotatingWords,
+  rotatingWords = [],
   className,
   cursorClassName,
   typeSpeed = 100,
@@ -46,118 +57,95 @@ export const TypewriterRotating = ({
   delayBetweenWords = 2000,
   asElement: Element = "div",
 }: TypewriterProps) => {
-  const [displayedText, setDisplayedText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [currentRotatingIndex, setCurrentRotatingIndex] = useState(0);
-  const prefersReducedMotion = useReducedMotion();
-
   const stableSentence = `${stableWords.map((word) => word.text).join(" ")} `;
-  const currentRotatingWord = rotatingWords?.[currentRotatingIndex].text;
-  const fullText = stableSentence + currentRotatingWord;
+  const staticText =
+    `${stableSentence}${rotatingWords[0]?.text ?? ""}`.trim();
 
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-
-    let timer: NodeJS.Timeout;
-
-    if (!isDeleting) {
-      // Typing effect
-      if (displayedText.length < fullText.length) {
-        timer = setTimeout(() => {
-          setDisplayedText(fullText.slice(0, displayedText.length + 1));
-        }, typeSpeed);
-      } else {
-        // Wait before deleting
-        timer = setTimeout(() => setIsDeleting(true), delayBetweenWords);
-      }
-    } else {
-      // Deleting effect
-      if (displayedText.length > stableSentence.length) {
-        timer = setTimeout(() => {
-          setDisplayedText(fullText.slice(0, displayedText.length - 1));
-        }, deleteSpeed);
-      } else {
-        // Move to next rotating word and restart typing
-        setIsDeleting(false);
-        const nextRotatingIndex = rotatingWords?.length
-          ? rotatingWords.length
-          : 0;
-
-        setCurrentRotatingIndex(
-          (prevIndex) => (prevIndex + 1) % nextRotatingIndex,
-        );
-      }
-    }
-
-    return () => clearTimeout(timer);
-  }, [
-    prefersReducedMotion,
-    displayedText,
-    isDeleting,
-    fullText,
-    stableSentence,
-    typeSpeed,
-    deleteSpeed,
-    delayBetweenWords,
-    rotatingWords?.length,
-  ]);
-
-  const elementClass = cn(
-    "text-left text-base font-bold sm:text-xl md:text-4xl lg:text-5xl",
-    className,
-  );
-
-  // Show static text for users who prefer reduced motion
-  if (prefersReducedMotion) {
-    const staticText = `${stableSentence}${rotatingWords?.[0]?.text ?? ""}`.trim();
-    return <Element className={elementClass}>{staticText}</Element>;
+  // Rotation cycle: per word, type every char, hold, delete every char.
+  // Each rotating word is one ::after whose `content` steps through every
+  // typed/deleted state (one discrete animation per word, not per character,
+  // so the browser has three animations to service instead of dozens).
+  const wordStart: number[] = [];
+  let cycle = 0;
+  for (const word of rotatingWords) {
+    wordStart.push(cycle);
+    cycle +=
+      word.text.length * typeSpeed +
+      delayBetweenWords +
+      word.text.length * deleteSpeed;
   }
+  const rotationBegins = stableSentence.length * typeSpeed;
 
-  // Separate the displayed text into stable and rotating segments
-  const stableLength = stableSentence.length;
-  const stableSegment = displayedText.slice(0, stableLength);
-  const rotatingSegment = displayedText.slice(stableLength);
-
-  const stableOutput = (() => {
-    let offset = 0;
-
-    return stableWords.map((sw) => {
-      const wordWithSpace = `${sw.text} `;
-      const endOffset = offset + wordWithSpace.length;
-      const typedPart = stableSegment.slice(offset, endOffset);
-      offset = endOffset;
-
-      return (
-        <span key={sw.text} className={cn(sw.className)}>
-          {typedPart}
-        </span>
+  const css: string[] = [];
+  const rotating = rotatingWords.map((word, w) => {
+    const len = word.text.length;
+    const frames = [`0%{content:""}`];
+    for (let j = 1; j <= len; j++) {
+      frames.push(
+        `${pct(wordStart[w] + j * typeSpeed, cycle)}{content:${cssString(word.text.slice(0, j))}}`,
       );
-    });
-  })();
+    }
+    for (let k = 1; k <= len; k++) {
+      frames.push(
+        `${pct(wordStart[w] + len * typeSpeed + delayBetweenWords + k * deleteSpeed, cycle)}{content:${cssString(word.text.slice(0, len - k))}}`,
+      );
+    }
+    css.push(
+      `@keyframes tw-w${w}{${frames.join("")}}.tw-w${w}::after{animation:tw-w${w} ${cycle}ms step-end ${rotationBegins}ms infinite both}`,
+    );
+    return (
+      <span
+        key={word.text}
+        data-text={word.text}
+        className={cn(`tw-word tw-w${w}`, w === 0 && "tw-first", word.className)}
+      />
+    );
+  });
+
+  let offset = 0;
+  const stable = stableWords.map((word) => (
+    <span key={word.text} className={cn(word.className)}>
+      {[...`${word.text} `].map((char, i) => {
+        offset += 1;
+        return (
+          <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: characters are positional
+            key={i}
+            className="tw-char tw-stable"
+            style={{ animationDelay: `${offset * typeSpeed}ms` }}
+          >
+            {char}
+          </span>
+        );
+      })}
+    </span>
+  ));
+
+  const styles = css.join("");
 
   return (
-    <Element className={elementClass}>
-      {stableOutput}
-
-      {rotatingSegment && rotatingWords && (
-        <span className={cn(rotatingWords?.[currentRotatingIndex].className)}>
-          {rotatingSegment}
-        </span>
+    <Element
+      className={cn(
+        "text-left text-base font-bold sm:text-xl md:text-4xl lg:text-5xl",
+        className,
       )}
-      <motion.span
-        aria-hidden="true"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{
-          duration: 0.8,
-          repeat: Infinity,
-          repeatType: "reverse",
-        }}
-        className={cn(
-          "inline-block h-4 w-[4px] rounded-sm bg-blue-500 md:h-6 lg:h-10",
-          cursorClassName,
-        )}
-      />
+    >
+      {styles && (
+        <style href={`tw-${styles.length}`} precedence="default">
+          {styles}
+        </style>
+      )}
+      <span className="sr-only">{staticText}</span>
+      <span aria-hidden="true">
+        {stable}
+        {rotating}
+        <span
+          className={cn(
+            "tw-cursor inline-block h-4 w-[4px] rounded-sm bg-blue-500 md:h-6 lg:h-10",
+            cursorClassName,
+          )}
+        />
+      </span>
     </Element>
   );
 };
