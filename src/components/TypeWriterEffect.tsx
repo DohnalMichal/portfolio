@@ -122,11 +122,23 @@ export const TypewriterRotating = ({
   ));
 
   const styles = css.join("");
+  const cursorClass = cn(
+    "inline-block h-4 w-[4px] rounded-sm bg-blue-500 md:h-6 lg:h-10",
+    cursorClassName,
+  );
+  // One invisible sizer per final state of the heading, all in one grid
+  // cell: the heading has its largest size from the first paint, so the text
+  // below never moves while it types (Lighthouse caught 0.15 CLS on /about at
+  // 412px when the sentence wrapped). The text is CSS generated content, so
+  // it isn't repeated in the DOM text that crawlers read.
+  const sizerTexts = rotatingWords.length
+    ? rotatingWords.map((word) => `${stableSentence}${word.text}`)
+    : [stableSentence.trimEnd()];
 
   return (
     <Element
       className={cn(
-        "text-left text-base font-bold sm:text-xl md:text-4xl lg:text-5xl",
+        "grid text-left text-base font-bold sm:text-xl md:text-4xl lg:text-5xl",
         className,
       )}
     >
@@ -136,15 +148,20 @@ export const TypewriterRotating = ({
         </style>
       )}
       <span className="sr-only">{staticText}</span>
-      <span aria-hidden="true">
+      {sizerTexts.map((text) => (
+        <span
+          key={text}
+          aria-hidden="true"
+          data-text={text}
+          className="tw-sizer invisible col-start-1 row-start-1"
+        >
+          <span className={cursorClass} />
+        </span>
+      ))}
+      <span aria-hidden="true" className="col-start-1 row-start-1">
         {stable}
         {rotating}
-        <span
-          className={cn(
-            "tw-cursor inline-block h-4 w-[4px] rounded-sm bg-blue-500 md:h-6 lg:h-10",
-            cursorClassName,
-          )}
-        />
+        <span className={cn("tw-cursor", cursorClass)} />
       </span>
     </Element>
   );

@@ -14,8 +14,11 @@ import {
   SOCIAL_LINKS,
 } from "@/lib/site";
 
+// Search snippet = the page's own intro sentence (DEFAULT_DESCRIPTION is too
+// short for a useful result snippet on the home page).
 export const metadata: Metadata = pageMetadata({
-  description: DEFAULT_DESCRIPTION,
+  description:
+    "I am Michal Dohnal, a Frontend Developer. I build interactive web applications with React, Next.js, TypeScript, and Tailwind CSS.",
   path: "/",
 });
 

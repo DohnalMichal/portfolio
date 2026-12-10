@@ -58,6 +58,9 @@ body {
 .tw-first::after {
   content: attr(data-text);
 }
+.tw-sizer::before {
+  content: attr(data-text);
+}
 @media (prefers-reduced-motion: reduce) {
   .tw-char,
   .tw-word::after {
