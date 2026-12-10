@@ -7,8 +7,10 @@ import { Icon } from "./Icon";
 type Item = {
   title: string;
   description: string;
+  /** Path of a blog article about the project, e.g. "/blog/my-article". */
+  article?: string;
   link?: string;
-  github: string;
+  github?: string;
   icons: SimpleIcon[];
 };
 
@@ -61,12 +63,37 @@ export const ProjectsCards = ({
                 ))}
               </div>
             </div>
-            <div>
+            {/* The first link sits 2 rem under the icons, the rest 0.5 rem apart. */}
+            <div className="flex flex-col gap-2 pt-8">
+              {item.article && (
+                <Link
+                  href={item.article}
+                  aria-label={`${item.title} — read the article`}
+                  className="group flex max-w-fit flex-row items-center gap-2 text-sm text-gray-400 hover:text-gray-500"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />
+                  </svg>
+                  <span aria-hidden="true">Read the article</span>
+                </Link>
+              )}
               {item.link && (
                 <Link
                   href={item.link}
                   aria-label={`${item.title} — view live (opens in new tab)`}
-                  className="group flex max-w-fit flex-row items-center gap-2 pt-8 text-sm text-gray-400 hover:text-gray-500"
+                  className="group flex max-w-fit flex-row items-center gap-2 text-sm text-gray-400 hover:text-gray-500"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -88,16 +115,18 @@ export const ProjectsCards = ({
                   <span aria-hidden="true">View live</span>
                 </Link>
               )}
-              <Link
-                href={item.github}
-                aria-label={`${item.title} — view source on GitHub (opens in new tab)`}
-                className="group flex max-w-fit flex-row items-center gap-2 pt-2 text-sm text-gray-400 hover:text-gray-500"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon icon={siGithub} size={16} decorative />
-                <span aria-hidden="true">View source</span>
-              </Link>
+              {item.github && (
+                <Link
+                  href={item.github}
+                  aria-label={`${item.title} — view source on GitHub (opens in new tab)`}
+                  className="group flex max-w-fit flex-row items-center gap-2 text-sm text-gray-400 hover:text-gray-500"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon icon={siGithub} size={16} decorative />
+                  <span aria-hidden="true">View source</span>
+                </Link>
+              )}
             </div>
           </div>
         </Card>

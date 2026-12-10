@@ -93,6 +93,20 @@ const ATOM_DARK: ThemeRegistration = {
       scope: ["entity.other.attribute-name punctuation.definition.entity"],
       settings: { foreground: "#A8FF60" },
     },
+    // Markdown (terminal blocks that print a brief), in the same palette.
+    {
+      scope: ["markup.heading", "entity.name.section"],
+      settings: { foreground: "#96CBFE" },
+    },
+    { scope: ["markup.bold"], settings: { foreground: "#FFFFB6" } },
+    {
+      scope: ["markup.inline.raw", "markup.raw"],
+      settings: { foreground: "#A8FF60" },
+    },
+    {
+      scope: ["punctuation.definition.list.begin.markdown"],
+      settings: { foreground: "#FF73FD" },
+    },
     // Prism treats the whole doctype as a comment-colored "doctype" token.
     {
       scope: [
@@ -115,6 +129,7 @@ const highlighter = createHighlighterCore({
     import("shiki/langs/html.mjs"),
     import("shiki/langs/json.mjs"),
     import("shiki/langs/bash.mjs"),
+    import("shiki/langs/markdown.mjs"),
   ],
   engine: createJavaScriptRegexEngine(),
 });

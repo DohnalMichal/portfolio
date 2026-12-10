@@ -1,3 +1,8 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import type { ArticleImages } from "@/components/Markdown";
+import { IMAGES as FLAT_IN_3D_IMAGES } from "@/content/blog/building-a-3d-twin-of-my-flat-with-ai/images";
+
 export type Article = {
   id: number;
   slug: string;
@@ -5,6 +10,8 @@ export type Article = {
   title: string;
   description: string;
 };
+
+const FLAT_IN_3D = "building-a-3d-twin-of-my-flat-with-ai";
 
 // TODO: Move to Strapi
 export const ARTICLES: Article[] = [
@@ -24,7 +31,31 @@ export const ARTICLES: Article[] = [
     description:
       "A quick fix for text overflow when flex items have unknown or dynamic widths.",
   },
+  {
+    id: 3,
+    date: "2026-12-10T00:00:00Z",
+    title: "Building a 3D Twin of My Flat with an AI Agent",
+    slug: FLAT_IN_3D,
+    description:
+      "How I planned, prompted and steered Claude Code to build a low-poly 3D model of my flat that follows the real sun and switches my real lamps: the brief, the workflow, the mistakes and the numbers.",
+  },
 ];
+
+/**
+ * Longer articles live as Markdown files in `src/content/blog/<slug>/index.md`,
+ * with their screenshots beside them. They are read when the page is
+ * prerendered at build time.
+ */
+const ARTICLE_FILES: Record<string, ArticleImages> = {
+  [FLAT_IN_3D]: FLAT_IN_3D_IMAGES,
+};
+
+function readArticleFile(slug: string): string {
+  return readFileSync(
+    path.join(process.cwd(), "src/content/blog", slug, "index.md"),
+    "utf8",
+  );
+}
 
 export const ARTICLE_CONTENTS: Record<string, string> = {
   "operator-precedence-nullish-coalescing-ternary":
@@ -38,6 +69,7 @@ export function getArticleBySlug(slug: string) {
   const metadata = ARTICLES.find((article) => article.slug === slug);
   if (!metadata) return null;
 
-  const content = ARTICLE_CONTENTS[slug] || "";
-  return { ...metadata, content };
+  const images = ARTICLE_FILES[slug];
+  const content = images ? readArticleFile(slug) : ARTICLE_CONTENTS[slug] || "";
+  return { ...metadata, content, images: images ?? {} };
 }

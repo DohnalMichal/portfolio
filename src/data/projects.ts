@@ -1,4 +1,5 @@
 import {
+  siClaude,
   siJavascript,
   siNextdotjs,
   siOpenai,
@@ -11,6 +12,13 @@ import {
 } from "simple-icons/icons";
 
 export const PROJECTS = [
+  {
+    title: "My Home in 3D",
+    description:
+      "A low-poly 3D twin of my flat that is also my light remote. It follows the real sun and weather, and it switches my real IKEA and TP-Link lamps through a small bridge at home. I built it in a week by directing Claude Code and its subagents.",
+    article: "/blog/building-a-3d-twin-of-my-flat-with-ai",
+    icons: [siThreedotjs, siNextdotjs, siReact, siTypescript, siClaude],
+  },
   {
     title: "Klipsch RP-5000F II Ebony",
     description:
@@ -40,5 +48,5 @@ export const PROJECTS = [
       "My personal portfolio website, built with Next.js and Tailwind CSS.",
     github: "https://github.com/DohnalMichal/portfolio",
     icons: [siNextdotjs, siReact, siTailwindcss, siTypescript],
-  }
+  },
 ];

@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Projects",
   description:
-    "A collection of things that I built: 3D visualizations with Three.js, AI-powered apps with Next.js and OpenAI, and this portfolio.",
+    "A collection of things that I built: a 3D twin of my flat that switches my real lamps, 3D visualizations with Three.js, AI-powered apps with Next.js and OpenAI, and this portfolio.",
   path: "/projects",
 });
 

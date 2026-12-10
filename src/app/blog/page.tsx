@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Blog",
   description:
-    "Articles about frontend development: JavaScript operator precedence, CSS flex layouts, and other things I learned while building for the web.",
+    "Articles about frontend development: building a 3D twin of my flat with an AI agent, JavaScript operator precedence, CSS flex layouts, and other things I learned while building for the web.",
   path: "/blog",
 });
 

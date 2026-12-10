@@ -42,7 +42,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     return notFound();
   }
 
-  const { date, content } = article;
+  const { date, content, images } = article;
   const url = `${SITE_URL}/blog/${slug}`;
 
   return (
@@ -73,7 +73,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </small>
 
         <article className="prose prose-invert mt-8">
-          <Markdown content={content} />
+          <Markdown content={content} images={images} />
         </article>
       </div>
     </main>
