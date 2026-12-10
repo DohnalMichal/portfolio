@@ -5,10 +5,10 @@ import { PROJECTS } from "@/data/projects";
 import { WORK_EXPERIENCE_ITEMS } from "@/data/workExperience";
 
 const STABLE_WORDS = [
-  { text: "Creating" },
-  { text: "stunning" },
+  { text: "I" },
+  { text: "build" },
   { text: "web" },
-  { text: "experiences" },
+  { text: "apps" },
   { text: "with" },
 ];
 
@@ -33,11 +33,10 @@ export default function Home() {
         />
 
         <p className="mt-8 max-w-2xl text-sm leading-loose tracking-wide text-gray-300 md:text-base">
-          I&apos;m Michal Dohnal, a passionate Frontend Developer with extensive
-          experience in building dynamic, user-centric web applications. Skilled
-          in React, Next.js, TypeScript, and Tailwind CSS, I have a proven track
-          record of delivering high-quality, interactive solutions. From
-          optimizing insurance application forms to crafting map-editing tools.
+          I am Michal Dohnal, a Frontend Developer. I build interactive web
+          applications with React, Next.js, TypeScript, and Tailwind CSS. For
+          example, I optimized insurance application forms and built map-editing
+          tools.
         </p>
       </div>
       <div className="mx-auto mt-10 max-w-5xl px-8 md:mt-20">

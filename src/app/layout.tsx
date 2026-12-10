@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Michal Dohnal",
-  description: "A showcase of my projects, skills, and experiences.",
+  description: "My projects, skills, and work experience.",
   applicationName: "Michal Dohnal's Portfolio",
   keywords: ["portfolio", "frontend", "developer"],
   authors: [{ name: "Michal Dohnal", url: "https://www.michaldohnal.dev/" }],
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     url: "https://www.michaldohnal.dev/",
     title: "Michal Dohnal",
     siteName: "Michal Dohnal's Portfolio",
-    description: "A showcase of my projects, skills, and experiences.",
+    description: "My projects, skills, and work experience.",
     locale: "en_US",
     images: [
       {

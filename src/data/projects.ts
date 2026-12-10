@@ -14,7 +14,7 @@ export const PROJECTS = [
   {
     title: "Klipsch RP-5000F II Ebony",
     description:
-      "A Three.js visualization of the Klipsch RP-5000F II Ebony floor-standing speaker I have at home. Features a speaker cabinet with ebony wood texture, beveled rubber grille, dual woofers with brushed copper cones, orbit controls for 3D exploration, and a debug GUI for tweaking lights, materials and geometry.",
+      "A Three.js visualization of the Klipsch RP-5000F II Ebony floor-standing speaker that I have at home. It has a speaker cabinet with an ebony wood texture, a beveled rubber grille, and dual woofers with brushed copper cones. Orbit controls let you explore it in 3D, and a debug GUI lets you tweak lights, materials and geometry.",
     link: "https://klipsch-speaker.vercel.app/",
     github: "https://github.com/DohnalMichal/klipsch-speaker",
     icons: [siThreedotjs, siVite, siJavascript],
@@ -22,7 +22,7 @@ export const PROJECTS = [
   {
     title: "AI Mood Journal",
     description:
-      "A Next.js application powered by OpenAI for tracking daily emotions and experiences through journal entries, with integrated sentiment analysis, question answering, and graphical visualization.",
+      "A Next.js application, powered by OpenAI, for tracking daily emotions and experiences through journal entries. It includes sentiment analysis, question answering, and graphical visualization.",
     link: "https://ai-mood-journal-psi.vercel.app/",
     github: "https://github.com/DohnalMichal/ai-mood-journal",
     icons: [

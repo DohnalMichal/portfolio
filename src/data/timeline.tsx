@@ -2,6 +2,25 @@ import Link from "next/link";
 
 export const TIMELINE_DATA = [
   {
+    title: "2026–Present",
+    content: (
+      <>
+        <h3 className="text-2xl font-bold text-gray-100 sm:text-lg md:text-xl">
+          Senior Software Engineer at Custom&nbsp;Ink
+        </h3>
+        <p className="text-sm tracking-widest text-gray-400">
+          I am a frontend engineer on Custom Ink&apos;s React/TypeScript design
+          system. I maintain and release the shared component library that the
+          company&apos;s product apps use. I also work on the tooling around the
+          components: CI speed and reliability, dependency security,
+          accessibility checks, and the Figma-to-code pipeline. This pipeline
+          lets designers, developers and AI coding assistants work from the
+          same components.
+        </p>
+      </>
+    ),
+  },
+  {
     title: "2025",
     content: (
       <>
@@ -9,26 +28,25 @@ export const TIMELINE_DATA = [
           JavaScript & React Lecturer at Coders&nbsp;Lab
         </h3>
         <p className="text-sm tracking-widest text-gray-400">
-          Delivered interactive lectures and workshops on frontend development,
-          including HTML, CSS, JavaScript (ES6+), and React. Provided
-          personalized feedback and code reviews to help students develop good
-          habits, efficient coding techniques, and a solid grasp of
-          industry-standard practices.
+          Gave interactive lectures and workshops on frontend development,
+          including HTML, CSS, JavaScript (ES6+), and React. Gave students
+          personal feedback and code reviews to help them build good, efficient
+          coding habits and learn industry-standard practices.
         </p>
       </>
     ),
   },
   {
-    title: "2024–Present",
+    title: "2024–2026",
     content: (
       <>
         <h3 className="text-2xl font-bold text-gray-100 sm:text-lg md:text-xl">
           Frontend Developer at Direct Pojišťovna
         </h3>
         <p className="text-sm tracking-widest text-gray-400">
-          Developing interactive web forms for insurance applications using
-          React, Next.js, and Tailwind CSS. Introduced coding conventions,
-          significantly improving code quality and maintainability.
+          Developed interactive web forms for insurance applications with
+          React, Next.js, and Tailwind CSS. Introduced coding conventions that
+          improved code quality and maintainability.
         </p>
       </>
     ),
@@ -41,15 +59,15 @@ export const TIMELINE_DATA = [
           Frontend Developer at MapTiler
         </h3>
         <p className="text-sm tracking-widest text-gray-400">
-          Contributed to the development of an{" "}
+          Helped build an{" "}
           <Link
             href="https://www.maptiler.com/cloud/customize/"
             className="font-medium text-blue-500 hover:text-blue-400"
           >
             online map editing tool
           </Link>{" "}
-          and a Progressive Web App for map previews. Focused on enhancing user
-          experience and implementing robust testing strategies with Cypress.
+          and a Progressive Web App for map previews. Focused on improving the
+          user experience and on testing with Cypress.
         </p>
       </>
     ),
@@ -62,9 +80,9 @@ export const TIMELINE_DATA = [
           Frontend Developer at InQool
         </h3>
         <p className="text-sm tracking-widest text-gray-400">
-          Worked on several projects for clients such as Telekom SK and Národní
-          knihovna ČR, using React, TypeScript, and Tailwind CSS. Introduced
-          end-to-end testing strategies to improve code reliability.
+          Used React, TypeScript, and Tailwind CSS on several projects for
+          clients such as Telekom SK and Národní knihovna ČR. Introduced
+          end-to-end testing to make the code more reliable.
         </p>
       </>
     ),
@@ -77,8 +95,8 @@ export const TIMELINE_DATA = [
           Transition to Full-Time Web Development
         </h3>
         <p className="text-sm tracking-widest text-gray-400">
-          Left university after three semesters to pursue a full-time career in
-          web development.
+          Left university after three semesters to work full-time in web
+          development.
         </p>
       </>
     ),
@@ -92,7 +110,7 @@ export const TIMELINE_DATA = [
         </h3>
         <p className="text-sm tracking-widest text-gray-400">
           Began working part-time as a React Developer while studying at
-          university, strengthening my skills in frontend development.
+          university. The job improved my frontend development skills.
         </p>
       </>
     ),
@@ -105,8 +123,8 @@ export const TIMELINE_DATA = [
           Internship at IBM
         </h3>
         <p className="text-sm tracking-widest text-gray-400">
-          Helped develop components for an internal dashboard application using
-          Angular, gaining hands-on experience in frontend development.
+          Helped build components for an internal dashboard application with
+          Angular. This gave me practical experience in frontend development.
         </p>
       </>
     ),
@@ -116,11 +134,11 @@ export const TIMELINE_DATA = [
     content: (
       <>
         <h3 className="text-2xl font-bold text-gray-100 sm:text-lg md:text-xl">
-          Started University — Masaryk University
+          Started at Masaryk University
         </h3>
         <p className="text-sm tracking-widest text-gray-400">
-          Studied Informatics, learning Python, C, and Haskell, along with
-          computer science fundamentals such as data structures and algorithms.
+          Studied Informatics. Learned Python, C, and Haskell, and computer
+          science fundamentals such as data structures and algorithms.
         </p>
       </>
     ),
@@ -133,8 +151,8 @@ export const TIMELINE_DATA = [
           Secondary Technical School
         </h3>
         <p className="text-sm tracking-widest text-gray-400">
-          Studied Informatics and later specialized in graphics and web design,
-          building a strong foundation in computers and programming.
+          Studied Informatics and later specialized in graphics and web design.
+          This gave me a foundation in computers and programming.
         </p>
       </>
     ),
@@ -144,7 +162,7 @@ export const TIMELINE_DATA = [
     content: (
       <>
         <h3 className="text-2xl font-bold text-gray-100 sm:text-lg md:text-xl">
-          The Spark ✨
+          The Spark
         </h3>
         <p className="text-sm tracking-widest text-gray-400">
           Discovered coding through the book{" "}

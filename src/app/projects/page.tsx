@@ -9,7 +9,7 @@ export default function ProjectsPage() {
           Projects
         </h1>
         <p className="mt-4 max-w-2xl text-sm leading-loose tracking-wide text-gray-400 md:text-base">
-          A collection of things I&apos;ve built.
+          A collection of things that I built.
         </p>
         <ProjectsCards items={PROJECTS} className="mt-10" />
       </div>

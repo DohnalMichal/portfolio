@@ -23,7 +23,7 @@ const WorkExperience = ({ items }: { items: Item[] }) => {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
   const tabPanelId = `${id}-panel`;
-  const tabId = (company: string) => `${id}-tab-${company}`;
+  const tabId = (index: number) => `${id}-tab-${index}`;
 
   const handleTabKeyDown = (
     e: React.KeyboardEvent,
@@ -59,7 +59,7 @@ const WorkExperience = ({ items }: { items: Item[] }) => {
         aria-orientation="vertical"
         className="relative flex flex-row gap-2 overflow-x-auto md:flex-col md:overflow-x-visible"
       >
-        <MeteorLine height={220} />
+        <MeteorLine height={280} />
 
         {items.map((item, index) => (
           <div
@@ -93,7 +93,7 @@ const WorkExperience = ({ items }: { items: Item[] }) => {
                 }}
                 type="button"
                 role="tab"
-                id={tabId(item.company)}
+                id={tabId(index)}
                 aria-selected={selectedIndex === index}
                 aria-controls={tabPanelId}
                 tabIndex={selectedIndex === index ? 0 : -1}
@@ -124,7 +124,7 @@ const WorkExperience = ({ items }: { items: Item[] }) => {
       <div
         id={tabPanelId}
         role="tabpanel"
-        aria-labelledby={tabId(selectedCompany.company)}
+        aria-labelledby={tabId(selectedIndex)}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: tabpanel with only static content should be focusable per ARIA APG tabs pattern
         tabIndex={0}
         className="flex-1 md:pl-10"
