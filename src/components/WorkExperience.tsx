@@ -38,30 +38,31 @@ const WorkExperience = ({ items }: { items: Item[] }) => (
         ),
         panel: (
           <>
-            <div className="flex flex-col space-y-4">
-              <h3 className="text-2xl font-bold text-gray-100 sm:text-lg md:text-xl">
+            <div className="flex flex-col space-y-2">
+              <h3 className="text-xl font-semibold text-gray-100">
                 {item.role}{" "}
-                <span className="text-blue-500">
+                <span className="whitespace-nowrap text-blue-500">
                   @ {item.companyFull ?? item.company}
                 </span>
               </h3>
-              <p className="text-sm tracking-widest text-gray-300">
+              <p className="text-sm leading-6 text-gray-400">
                 {item.date}
                 <br />
                 {item.place}
               </p>
             </div>
-            <ul className="mt-4 list-none">
+            <ul className="mt-6 list-none space-y-3">
               {item.bullets.map((bullet) => (
                 <li
                   key={bullet}
-                  className="flex flex-row items-start space-x-2 text-sm"
+                  className="flex flex-row items-start gap-3 text-base leading-7"
                 >
+                  {/* Centred on the first line. */}
                   <div
                     aria-hidden="true"
-                    className="mt-4 min-h-2 min-w-2 rounded-full bg-blue-500"
+                    className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-blue-500"
                   />
-                  <p className="mt-2 text-gray-300">{bullet}</p>
+                  <p className="text-gray-300">{bullet}</p>
                 </li>
               ))}
             </ul>

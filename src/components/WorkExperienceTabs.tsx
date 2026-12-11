@@ -41,14 +41,15 @@ export const WorkExperienceTabs = ({
   };
 
   return (
-    <div className="mx-auto mt-12 flex max-w-2xl flex-col space-y-4 md:flex-row md:space-x-2 md:space-y-0">
+    <div className="mt-8 flex flex-col space-y-6 md:flex-row md:space-x-2 md:space-y-0">
       <div
         role="tablist"
         aria-label="Work experience"
         aria-orientation="vertical"
         className="relative flex flex-row gap-2 overflow-x-auto md:flex-col md:overflow-x-visible"
       >
-        {meteor}
+        {/* It hangs 1.5rem left of the tabs: only where the page has that margin. */}
+        <div className="hidden xl:contents">{meteor}</div>
 
         {tabs.map((tab, index) => (
           <div
@@ -69,7 +70,7 @@ export const WorkExperienceTabs = ({
                 aria-controls={panelId(index)}
                 tabIndex={selectedIndex === index ? 0 : -1}
                 className={clsx(
-                  "group relative z-20 flex w-full min-w-28 cursor-pointer flex-row items-center gap-3 space-x-2 rounded-md px-4 py-2 text-left text-gray-300",
+                  "group relative z-20 flex w-full min-w-28 cursor-pointer flex-row items-center gap-3 whitespace-nowrap rounded-xl px-4 py-2 text-left text-gray-300",
                   selectedIndex === index && "bg-gray-800",
                 )}
                 onClick={() => setSelectedIndex(index)}
@@ -83,7 +84,7 @@ export const WorkExperienceTabs = ({
             </div>
           </div>
         ))}
-        <HoverHighlight className="rounded-md bg-gray-800" />
+        <HoverHighlight className="rounded-xl bg-gray-800" />
       </div>
 
       {tabs.map((tab, index) => (
@@ -95,7 +96,7 @@ export const WorkExperienceTabs = ({
           hidden={selectedIndex !== index}
           // biome-ignore lint/a11y/noNoninteractiveTabindex: tabpanel with only static content should be focusable per ARIA APG tabs pattern
           tabIndex={0}
-          className="flex-1 animate-fade-in md:pl-10"
+          className="max-w-[38rem] flex-1 animate-fade-in md:pl-10"
         >
           {tab.panel}
         </div>
