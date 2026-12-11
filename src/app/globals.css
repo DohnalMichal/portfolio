@@ -138,14 +138,14 @@ body {
     transform-origin: top;
     animation: tl-grow linear both;
     animation-timeline: --timeline;
-    animation-range: cover calc(100vh - var(--tl-line))
-      cover calc(100% - var(--tl-line) - 5rem);
+    animation-range: cover calc(100vh - var(--tl-line)) cover
+      calc(100% - var(--tl-line) - 5rem);
   }
   .timeline-dot {
     animation: tl-dot linear both;
     animation-timeline: view();
-    animation-range: cover calc(100vh - var(--tl-line) - 0.75rem)
-      cover calc(100vh - var(--tl-line) + 0.5rem);
+    animation-range: cover calc(100vh - var(--tl-line) - 0.75rem) cover
+      calc(100vh - var(--tl-line) + 0.5rem);
   }
 }
 @keyframes tl-grow {
@@ -169,5 +169,26 @@ body {
   to {
     border-color: #3b82f6;
     background-color: #3b82f6;
+  }
+}
+
+/* ---- Hover highlight (HoverHighlight.tsx): one pill that glides between items ----
+   framer-motion's timing for the old shared `layoutId`: 0.45 s layout move on
+   cubic-bezier(0.4, 0, 0.1, 1), 0.15 s fade in, 0.15 s fade out after 0.2 s. */
+.hover-highlight {
+  opacity: 0;
+  transition:
+    opacity 150ms ease-out 200ms,
+    transform 450ms cubic-bezier(0.4, 0, 0.1, 1),
+    width 450ms cubic-bezier(0.4, 0, 0.1, 1),
+    height 450ms cubic-bezier(0.4, 0, 0.1, 1);
+}
+.hover-highlight[data-active] {
+  opacity: 1;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hover-highlight {
+    transition-property: opacity;
   }
 }

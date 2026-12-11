@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { type SimpleIcon, siGithub } from "simple-icons/icons";
 import { cn } from "@/utils/cn";
+import { HoverHighlight } from "./HoverHighlight";
 import { Icon } from "./Icon";
 
 type Item = {
@@ -28,7 +29,7 @@ export const ProjectsCards = ({
 }: Props) => (
   <div
     className={cn(
-      "grid grid-cols-1 py-10 md:grid-cols-2 lg:grid-cols-3",
+      "relative grid grid-cols-1 py-10 md:grid-cols-2 lg:grid-cols-3",
       className,
     )}
   >
@@ -36,12 +37,9 @@ export const ProjectsCards = ({
       <div
         key={item.title}
         role="none"
+        data-hover-item
         className="group relative block h-full w-full p-2"
       >
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 block h-full w-full rounded-3xl bg-gray-700/[0.8] opacity-0 transition-opacity delay-200 duration-150 group-hover:opacity-100 group-hover:delay-0"
-        />
         <Card>
           <div className="flex h-full flex-col justify-between">
             <div>
@@ -132,6 +130,7 @@ export const ProjectsCards = ({
         </Card>
       </div>
     ))}
+    <HoverHighlight className="rounded-3xl bg-gray-700/[0.8]" />
   </div>
 );
 

@@ -1,6 +1,8 @@
 "use client";
 
+import clsx from "clsx";
 import { type ReactNode, useId, useRef, useState } from "react";
+import { HoverHighlight } from "./HoverHighlight";
 
 type Tab = { company: string; logo: ReactNode; panel: ReactNode };
 
@@ -49,11 +51,12 @@ export const WorkExperienceTabs = ({
         {meteor}
 
         {tabs.map((tab, index) => (
-          <div key={tab.company} role="none" className="group relative block">
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 block h-full w-full rounded-md bg-gray-800 opacity-0 transition-opacity delay-200 duration-150 group-hover:opacity-100 group-hover:delay-0"
-            />
+          <div
+            key={tab.company}
+            role="none"
+            data-hover-item
+            className="group relative block"
+          >
             <div className="relative">
               <button
                 ref={(el) => {
@@ -65,7 +68,10 @@ export const WorkExperienceTabs = ({
                 aria-selected={selectedIndex === index}
                 aria-controls={panelId(index)}
                 tabIndex={selectedIndex === index ? 0 : -1}
-                className={`group relative z-20 flex w-full min-w-28 cursor-pointer flex-row items-center gap-3 space-x-2 rounded-md px-4 py-2 text-left text-gray-300${selectedIndex === index ? " bg-gray-800" : ""}`}
+                className={clsx(
+                  "group relative z-20 flex w-full min-w-28 cursor-pointer flex-row items-center gap-3 space-x-2 rounded-md px-4 py-2 text-left text-gray-300",
+                  selectedIndex === index && "bg-gray-800",
+                )}
                 onClick={() => setSelectedIndex(index)}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
               >
@@ -77,6 +83,7 @@ export const WorkExperienceTabs = ({
             </div>
           </div>
         ))}
+        <HoverHighlight className="rounded-md bg-gray-800" />
       </div>
 
       {tabs.map((tab, index) => (
