@@ -6,7 +6,7 @@ export const WORK_EXPERIENCE_ITEMS = [
     date: "Sep 2026 – Present",
     place: "Remote",
     bullets: [
-      "Made the design system readable by AI coding assistants. Published 25 Figma Code Connect mappings and added a tool to our MCP server that tells assistants such as Claude Code which design-system component matches each Figma element. In its first independent test, an assistant built a page from a Figma design with 8 of 9 elements right.",
+      "Made the design system readable by AI coding assistants. Published Figma Code Connect mappings and added a tool to our MCP server that tells assistants such as Claude Code which design-system component matches each Figma element.",
       "Cut the Jest job’s pre-test build from 39.5\u00a0s to 9.5\u00a0s (−76%) and CI npm install time by 42%. Brought 1,046 extension tests into CI for the first time, and added bundle-size reports and a WCAG 2.1 AA accessibility scan to every pull request.",
       "Brought open Dependabot alerts down from 464 to 40 (−91%) by removing unused lockfiles, upgrading dependencies and triaging the rest.",
     ],
