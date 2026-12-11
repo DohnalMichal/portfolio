@@ -7,6 +7,6 @@ export const contentType = OG_CONTENT_TYPE;
 export default function Image() {
   return renderOgImage({
     eyebrow: "Michal Dohnal",
-    title: "I build web apps with React, Next.js and Tailwind CSS.",
+    title: "I build everything with AI, React, TypeScript and Claude Code.",
   });
 }

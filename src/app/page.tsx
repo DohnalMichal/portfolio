@@ -55,15 +55,18 @@ const STRUCTURED_DATA = {
 const STABLE_WORDS = [
   { text: "I" },
   { text: "build" },
-  { text: "web" },
-  { text: "apps" },
+  { text: "everything" },
   { text: "with" },
 ];
 
 const ROTATING_WORDS = [
+  // The first word is the heading's text for crawlers, screen readers and
+  // reduced motion; the rest rotate after it.
+  { text: "AI.", className: "text-blue-500" },
   { text: "React.", className: "text-blue-500" },
-  { text: "Next.js.", className: "text-blue-500" },
-  { text: "Tailwind CSS.", className: "text-blue-500" },
+  { text: "TypeScript.", className: "text-blue-500" },
+  { text: "Claude Code.", className: "text-blue-500" },
+  { text: "everything.", className: "text-blue-500" },
 ];
 
 export default function Home() {
