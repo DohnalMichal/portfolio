@@ -18,7 +18,7 @@ import {
 // short for a useful result snippet on the home page).
 export const metadata: Metadata = pageMetadata({
   description:
-    "I am Michal Dohnal, a Frontend Developer. I build interactive web applications with React, Next.js, TypeScript, and Tailwind CSS.",
+    "I am Michal Dohnal, a Senior Software Engineer on the Design System team at Custom Ink. I build the React components, design tokens and tooling that product teams ship with, and I connect them to Figma and to AI coding tools.",
   path: "/",
 });
 
@@ -82,10 +82,12 @@ export default function Home() {
         />
 
         <p className="mt-6 max-w-[38rem] text-base leading-7 text-gray-300 md:text-lg md:leading-8">
-          I am Michal Dohnal, a Frontend Developer. I build interactive web
-          applications with React, Next.js, TypeScript, and Tailwind CSS. For
-          example, I optimized insurance application forms and built map-editing
-          tools.
+          I am Michal Dohnal, a Senior Software Engineer on the Design System
+          team at Custom Ink. I build the React components, design tokens and
+          tooling that product teams ship with, and I connect them to Figma and
+          to AI coding tools. Before that I built online map-editing tools,
+          Progressive Web Apps and insurance forms with React, Next.js and
+          TypeScript.
         </p>
       </div>
       <div className="mx-auto mt-16 max-w-5xl px-8 md:mt-24">

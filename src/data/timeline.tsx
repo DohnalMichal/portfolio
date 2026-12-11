@@ -9,13 +9,11 @@ export const TIMELINE_DATA = [
           Senior Software Engineer at Custom&nbsp;Ink
         </h3>
         <p className="text-sm tracking-widest text-gray-400">
-          I am a frontend engineer on Custom Ink&apos;s React/TypeScript design
-          system. I maintain and release the shared component library that the
-          company&apos;s product apps use. I also work on the tooling around the
-          components: CI speed and reliability, dependency security,
-          accessibility checks, and the Figma-to-code pipeline. This pipeline
-          lets designers, developers and AI coding assistants work from the same
-          components.
+          I build and release Custom Ink&apos;s React/TypeScript design system:
+          the components, design tokens and tooling its product teams ship with.
+          I connected it to Figma and to AI coding assistants, cut the Jest
+          pre-test build by 76% and open Dependabot alerts by 91%, and added an
+          accessibility scan to every pull request.
         </p>
       </>
     ),

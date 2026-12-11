@@ -10,7 +10,7 @@ import { TIMELINE_DATA } from "@/data/timeline";
 import { AUTHOR_NAME, pageMetadata, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 
 const DESCRIPTION =
-  "About Michal Dohnal, a Frontend Developer: how I started programming, my education, my career so far, and what I do outside of coding.";
+  "About Michal Dohnal, a Senior Software Engineer who builds Custom Ink’s design system: how I started programming, my education, my career so far, and life outside code.";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
@@ -40,8 +40,9 @@ const STABLE_WORDS = [
   { text: "Michal", className: "text-blue-500" },
   { text: "Dohnal,", className: "text-blue-500" },
   { text: "a" },
-  { text: "Frontend" },
-  { text: "Developer." },
+  { text: "Senior" },
+  { text: "Software" },
+  { text: "Engineer." },
 ];
 
 export default function AboutPage() {
@@ -70,39 +71,43 @@ export default function AboutPage() {
             className="mt-10 max-w-2xl text-gray-100 md:mt-0"
           />
           <p className="mt-4 max-w-2xl md:mt-8">
-            Hi, I am Michal, a Frontend Developer with a background in{" "}
-            <strong>React</strong>, <strong>TypeScript</strong>, and modern web
-            technologies. I started programming in elementary school, when my
-            father gave me a book titled{" "}
-            <i>“Tvorba WWW stránek pro úplné začátečníky”</i> (Creating Websites
-            for Complete Beginners). The book taught me the basics of web
-            development and made me even more interested in computers and
-            programming. This book and my love for video games made me sure that
-            I wanted to become a programmer.
+            I am a Senior Software Engineer on the Design System team at{" "}
+            <strong>Custom Ink</strong>. I build the <strong>React</strong>{" "}
+            components, design tokens and tooling that product teams ship with,
+            and I connect them to <strong>Figma</strong> and to AI coding tools,
+            so a design turns into the right components in code. I care most
+            about work that makes a whole team faster: quick CI, safe
+            dependencies, accessible components, and conventions that people and
+            AI agents can both follow.
           </p>
           <p className="mt-8 max-w-2xl">
-            I learned the basics of programming and technology at the Secondary
-            Technical School Purkyňova. In my later years there, I specialized
-            in Graphics and Web Design. After graduating, I studied Informatics
-            at <strong>Masaryk University</strong> and completed courses in
-            Python, Haskell, and C programming. During this time, I did an
-            internship at <strong>IBM</strong>. There, I helped build components
-            for internal dashboards and improved my programming fundamentals.
+            I started programming in elementary school, when my father gave me a
+            book titled <i>“Tvorba WWW stránek pro úplné začátečníky”</i>{" "}
+            (Creating Websites for Complete Beginners). That book and my love
+            for video games made me sure I wanted to build software. I
+            specialized in Graphics and Web Design at the Secondary Technical
+            School Purkyňova, studied Informatics at{" "}
+            <strong>Masaryk University</strong> (Python, Haskell and C), and
+            interned at <strong>IBM</strong>, building components for internal
+            dashboards.
           </p>
           <p className="mt-8 max-w-2xl">
-            My career started with part-time React development while I was still
-            at university. Later, I moved to full-time frontend development. I
-            worked in teams on projects such as online map editing tools,
-            Progressive Web Apps, and insurance web forms. I worked for
-            companies such as MapTiler, Direct Pojišťovna, and InQool. There, I
-            focused on practical solutions and a better user experience.
+            I began with part-time React work while still at university. At{" "}
+            <strong>InQool</strong> I built frontends for clients such as
+            Telekom SK and Národní knihovna ČR and introduced end-to-end
+            testing. At <strong>MapTiler</strong> I helped build an online map
+            editor and a Progressive Web App. At{" "}
+            <strong>Direct Pojišťovna</strong> I built insurance forms with
+            React and Next.js, cut LCP by 55%, and kept two design systems
+            running side by side through a company rebrand. I also taught
+            JavaScript and React at <strong>Coders Lab</strong>.
           </p>
           <p className="mt-8 max-w-2xl">
             Outside of coding, I am a home barista. I was a national-level
             rower, then moved to amateur bodybuilding and later to powerlifting.
             I ride a Kawasaki Ninja 650, and I love to travel. These hobbies
-            shape my attention to detail, perseverance, and creativity, both at
-            work and in my personal life.
+            taught me the perseverance and attention to detail I bring to my
+            work.
           </p>
         </div>
 

@@ -6,9 +6,11 @@ export const WORK_EXPERIENCE_ITEMS = [
     date: "Sep 2026 – Present",
     place: "Remote",
     bullets: [
-      "Connected Figma to production code: fixed and published Code Connect mappings, and built an MCP server tool that lets AI coding assistants turn Figma designs into the correct design-system components.",
-      "Cut the Jest job's pre-test build time 76% and CI npm install time 42%. Brought 1,046 extension tests into CI for the first time and added bundle-size reports to every PR.",
-      "Cut open Dependabot alerts 94% by removing unused lockfiles, upgrading dependencies and triaging the rest. Built an automated WCAG 2.1 AA accessibility scan for Storybook PRs.",
+      "Made the design system readable by AI coding assistants. Published 25 Figma Code Connect mappings and added a tool to our MCP server that tells assistants such as Claude Code which design-system component matches each Figma element. In its first independent test, an assistant built a page from a Figma design with 8 of 9 elements right.",
+      "Building Figma publishing into the release itself: a CI dry run checks every mapping against Figma, and each release publishes the snippets as its last step, taking mapped components from 19 to 31 of 51.",
+      "Taught the repo’s AI agents our conventions with Claude skills for API design, review-bot rules and a shared glossary, each tested blind on fresh agents before and after.",
+      "Cut the Jest job’s pre-test build from 39.5\u00a0s to 9.5\u00a0s (−76%) and CI npm install time by 42%. Brought 1,046 extension tests into CI for the first time, and added bundle-size reports and a WCAG 2.1 AA accessibility scan to every pull request.",
+      "Brought open Dependabot alerts down from 464 to 40 (−91%) by removing unused lockfiles, upgrading dependencies and triaging the rest.",
     ],
   },
   {
