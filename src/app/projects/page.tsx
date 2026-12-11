@@ -12,7 +12,11 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ProjectsPage() {
   return (
-    <main id="main-content" className="min-h-screen antialiased">
+    <main
+      id="main-content"
+      data-section="projects"
+      className="min-h-screen antialiased"
+    >
       <div className="relative mx-auto flex max-w-5xl flex-col justify-start px-8 md:mt-20">
         <h1 className="text-left font-bold text-gray-100 sm:text-xl md:text-4xl lg:h-24 lg:text-5xl">
           Projects

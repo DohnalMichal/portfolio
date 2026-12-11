@@ -55,7 +55,11 @@ export default function AboutPage() {
     fetchPriority: "high",
   });
   return (
-    <main id="main-content" className="min-h-screen antialiased">
+    <main
+      id="main-content"
+      data-section="about"
+      className="min-h-screen antialiased"
+    >
       <JsonLd data={STRUCTURED_DATA} />
       <div className="relative mx-auto flex max-w-5xl flex-col justify-between space-y-10 px-8 md:mt-20 md:flex-row md:space-x-10 md:space-y-0">
         <div className="flex flex-col text-sm leading-loose tracking-wide text-gray-300 md:text-base">
@@ -86,20 +90,19 @@ export default function AboutPage() {
             for internal dashboards and improved my programming fundamentals.
           </p>
           <p className="mt-8 max-w-2xl">
-            My career started with part-time React development while I was
-            still at university. Later, I moved to full-time frontend
-            development. I worked in teams on projects such as online map
-            editing tools, Progressive Web Apps, and insurance web forms. I
-            worked for companies such as MapTiler, Direct Pojišťovna, and
-            InQool. There, I focused on practical solutions and a better user
-            experience.
+            My career started with part-time React development while I was still
+            at university. Later, I moved to full-time frontend development. I
+            worked in teams on projects such as online map editing tools,
+            Progressive Web Apps, and insurance web forms. I worked for
+            companies such as MapTiler, Direct Pojišťovna, and InQool. There, I
+            focused on practical solutions and a better user experience.
           </p>
           <p className="mt-8 max-w-2xl">
             Outside of coding, I am a home barista. I was a national-level
-            rower, then moved to amateur bodybuilding and later to
-            powerlifting. I ride a Kawasaki Ninja 650, and I love to travel.
-            These hobbies shape my attention to detail, perseverance, and
-            creativity, both at work and in my personal life.
+            rower, then moved to amateur bodybuilding and later to powerlifting.
+            I ride a Kawasaki Ninja 650, and I love to travel. These hobbies
+            shape my attention to detail, perseverance, and creativity, both at
+            work and in my personal life.
           </p>
         </div>
 

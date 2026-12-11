@@ -194,19 +194,22 @@ body {
 }
 
 /* ---- Navbar: the current section ----
-   On blog pages (`main[data-section="blog"]`) "Blog" gets a 2px bar. CSS only:
-   the navbar is rendered once in the root layout, and knowing the path there
-   would take client JavaScript. */
+   The section you're in keeps a faint version of the hover pill; the gliding
+   HoverHighlight passes over it. Each page names its section on <main>
+   (`data-section`). CSS only: the navbar is rendered once in the root layout,
+   and knowing the path there would take client JavaScript. */
+body:has(main[data-section="about"])
+  nav[aria-label="Main navigation"]
+  a[href="/about"]::before,
+body:has(main[data-section="projects"])
+  nav[aria-label="Main navigation"]
+  a[href="/#projects"]::before,
 body:has(main[data-section="blog"])
   nav[aria-label="Main navigation"]
-  a[href="/blog"]::after {
+  a[href="/blog"]::before {
   content: "";
   position: absolute;
-  z-index: 20;
-  left: 0.5rem;
-  right: 0.5rem;
-  bottom: 0.125rem;
-  height: 2px;
-  border-radius: 1px;
-  background-color: #60a5fa; /* blue-400 */
+  inset: 0;
+  border-radius: 0.75rem; /* rounded-xl, like the hover pill */
+  background-color: rgb(55 65 81 / 0.5); /* gray-700 at 50% */
 }
