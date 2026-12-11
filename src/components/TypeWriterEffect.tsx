@@ -58,8 +58,7 @@ export const TypewriterRotating = ({
   asElement: Element = "div",
 }: TypewriterProps) => {
   const stableSentence = `${stableWords.map((word) => word.text).join(" ")} `;
-  const staticText =
-    `${stableSentence}${rotatingWords[0]?.text ?? ""}`.trim();
+  const staticText = `${stableSentence}${rotatingWords[0]?.text ?? ""}`.trim();
 
   // Rotation cycle: per word, type every char, hold, delete every char.
   // Each rotating word is one ::after whose `content` steps through every
@@ -97,7 +96,11 @@ export const TypewriterRotating = ({
       <span
         key={word.text}
         data-text={word.text}
-        className={cn(`tw-word tw-w${w}`, w === 0 && "tw-first", word.className)}
+        className={cn(
+          `tw-word tw-w${w}`,
+          w === 0 && "tw-first",
+          word.className,
+        )}
       />
     );
   });
@@ -123,7 +126,7 @@ export const TypewriterRotating = ({
 
   const styles = css.join("");
   const cursorClass = cn(
-    "inline-block h-4 w-[4px] rounded-sm bg-blue-500 md:h-6 lg:h-10",
+    "inline-block h-6 w-[4px] rounded-sm bg-blue-500 md:h-8 lg:h-10",
     cursorClassName,
   );
   // One invisible sizer per final state of the heading, all in one grid
@@ -138,7 +141,8 @@ export const TypewriterRotating = ({
   return (
     <Element
       className={cn(
-        "grid text-left text-base font-bold sm:text-xl md:text-4xl lg:text-5xl",
+        // The site's title scale (as /blog): 30, 36 and 48 px.
+        "grid text-left text-3xl/[1.15] font-bold tracking-tight md:text-4xl/[1.15] lg:text-5xl/[1.1]",
         className,
       )}
     >

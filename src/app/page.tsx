@@ -72,7 +72,7 @@ export default function Home() {
       <JsonLd data={STRUCTURED_DATA} />
       <div className="mx-auto mt-10 max-w-5xl px-8 md:mt-20">
         <TypewriterRotating
-          className="min-h-12 text-gray-100 md:min-h-20 lg:min-h-24"
+          className="text-gray-100"
           stableWords={STABLE_WORDS}
           rotatingWords={ROTATING_WORDS}
           typeSpeed={40}
