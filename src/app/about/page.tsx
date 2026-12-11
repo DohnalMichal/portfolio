@@ -62,14 +62,14 @@ export default function AboutPage() {
     >
       <JsonLd data={STRUCTURED_DATA} />
       <div className="relative mx-auto flex max-w-5xl flex-col justify-between space-y-10 px-8 md:mt-20 md:flex-row md:space-x-10 md:space-y-0">
-        <div className="flex flex-col text-base leading-7 text-gray-300 md:text-lg md:leading-8">
+        <div className="flex flex-col text-sm leading-loose tracking-wide text-gray-300 md:text-base">
           <TypewriterRotating
             stableWords={STABLE_WORDS}
             typeSpeed={40}
             asElement="h1"
             className="mt-10 max-w-2xl text-gray-100 md:mt-0"
           />
-          <p className="mt-6 max-w-[38rem] md:mt-8">
+          <p className="mt-4 max-w-2xl md:mt-8">
             Hi, I am Michal, a Frontend Developer with a background in{" "}
             <strong>React</strong>, <strong>TypeScript</strong>, and modern web
             technologies. I started programming in elementary school, when my
@@ -80,7 +80,7 @@ export default function AboutPage() {
             programming. This book and my love for video games made me sure that
             I wanted to become a programmer.
           </p>
-          <p className="mt-6 max-w-[38rem]">
+          <p className="mt-8 max-w-2xl">
             I learned the basics of programming and technology at the Secondary
             Technical School Purkyňova. In my later years there, I specialized
             in Graphics and Web Design. After graduating, I studied Informatics
@@ -89,7 +89,7 @@ export default function AboutPage() {
             internship at <strong>IBM</strong>. There, I helped build components
             for internal dashboards and improved my programming fundamentals.
           </p>
-          <p className="mt-6 max-w-[38rem]">
+          <p className="mt-8 max-w-2xl">
             My career started with part-time React development while I was still
             at university. Later, I moved to full-time frontend development. I
             worked in teams on projects such as online map editing tools,
@@ -97,7 +97,7 @@ export default function AboutPage() {
             companies such as MapTiler, Direct Pojišťovna, and InQool. There, I
             focused on practical solutions and a better user experience.
           </p>
-          <p className="mt-6 max-w-[38rem]">
+          <p className="mt-8 max-w-2xl">
             Outside of coding, I am a home barista. I was a national-level
             rower, then moved to amateur bodybuilding and later to powerlifting.
             I ride a Kawasaki Ninja 650, and I love to travel. These hobbies

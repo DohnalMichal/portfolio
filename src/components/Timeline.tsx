@@ -15,7 +15,7 @@ interface TimelineEntry {
 export const Timeline = ({ data }: { data: TimelineEntry[] }) => (
   <div className="w-full bg-gray-900">
     <div>
-      <p className="text-base leading-7 text-gray-300 md:text-lg md:leading-8">
+      <p className="text-sm text-gray-300 md:text-base">
         What I&apos;ve been up to:
       </p>
     </div>
