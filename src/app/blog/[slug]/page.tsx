@@ -72,7 +72,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <time dateTime={date}>{formatDate(date)}</time>
         </small>
 
-        <article className="prose prose-invert mt-8">
+        <article className="prose prose-invert relative mt-8 prose-headings:scroll-mt-20">
           <Markdown content={content} images={images} />
         </article>
       </div>
