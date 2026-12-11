@@ -14,25 +14,24 @@ export const Footer = () => {
   });
   return (
     <footer className="row-start-3 mt-20 flex flex-col flex-wrap items-center justify-center gap-6 pb-20">
-      <div className="flex flex-row gap-4">
+      {/* The same lockup and link size as the navbar. */}
+      <div className="flex flex-row items-center gap-2">
         {/* biome-ignore lint/performance/noImgElement: props come from next/image getImageProps */}
         <img {...photo} alt={photo.alt} className="rounded-full" />
-        <span className="font-inter text-xl font-bold text-white">
-          Michal Dohnal
-        </span>
+        <span className="text-sm font-bold text-white">Michal Dohnal</span>
       </div>
       <div className="flex flex-row gap-4">
         {LINKS.map((link) => (
           <Link
             key={link.href}
             href={link.href}
-            className="text-gray-400 hover:text-gray-300"
+            className="text-sm text-gray-400 hover:text-gray-100"
           >
             {link.label}
           </Link>
         ))}
       </div>
-      <p className="w-full max-w-fit border-t border-gray-700 pt-4 text-center text-[13px] text-gray-400">
+      <p className="w-full max-w-fit border-t border-gray-700/60 pt-4 text-center text-[13px] text-gray-400">
         © {new Date().getFullYear()} Michal Dohnal. All rights reserved.
       </p>
       <div className="flex gap-6">
