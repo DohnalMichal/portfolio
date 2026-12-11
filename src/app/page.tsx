@@ -81,24 +81,24 @@ export default function Home() {
           asElement="h1"
         />
 
-        <p className="mt-8 max-w-2xl text-sm leading-loose tracking-wide text-gray-300 md:text-base">
+        <p className="mt-6 max-w-[38rem] text-base leading-7 text-gray-300 md:text-lg md:leading-8">
           I am Michal Dohnal, a Frontend Developer. I build interactive web
           applications with React, Next.js, TypeScript, and Tailwind CSS. For
           example, I optimized insurance application forms and built map-editing
           tools.
         </p>
       </div>
-      <div className="mx-auto mt-10 max-w-5xl px-8 md:mt-20">
-        <h2 className="font-bold text-gray-300 sm:text-lg md:text-2xl lg:text-3xl">
+      <div className="mx-auto mt-16 max-w-5xl px-8 md:mt-24">
+        <h2 className="text-2xl font-bold tracking-tight text-gray-100 md:text-3xl">
           Work experience
         </h2>
         <WorkExperience items={WORK_EXPERIENCE_ITEMS} />
       </div>
 
-      <div className="mx-auto mt-10 max-w-5xl px-8 md:mt-20">
+      <div className="mx-auto mt-16 max-w-5xl px-8 md:mt-24">
         <h2
           id="projects"
-          className="font-bold text-gray-300 sm:text-lg md:text-2xl lg:text-3xl"
+          className="scroll-mt-8 text-2xl font-bold tracking-tight text-gray-100 md:text-3xl"
         >
           Projects
         </h2>
