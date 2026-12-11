@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { type HighlightedLine, highlight } from "@/lib/highlight";
-import { WindowFrame } from "./WindowFrame";
+import { columnChars, WindowFrame } from "./WindowFrame";
 
 type Block =
   | { kind: "command"; text: string }
@@ -54,6 +54,26 @@ function copyText(blocks: Block[]): string {
     .flatMap((b) => (b.kind === "output" ? [b.lines.join("\n")] : []))
     .join("\n")
     .trim();
+}
+
+/**
+ * Characters in the longest line as the window shows it: a command and an
+ * answer behind their two-character marker, a prompt also inside its box
+ * (about 2ch of padding and border on each side).
+ */
+function longestLine(blocks: Block[]): number {
+  const lengths = blocks.flatMap((b) => {
+    switch (b.kind) {
+      case "command":
+      case "claude":
+        return [b.text.length + 2];
+      case "prompt":
+        return b.lines.map((line) => line.length + 6);
+      case "output":
+        return b.lines.map((line) => line.length);
+    }
+  });
+  return Math.max(0, ...lengths);
 }
 
 /**
@@ -116,8 +136,10 @@ export const Terminal = async ({
       title={title}
       label={title ?? "Terminal"}
       copyText={copyText(blocks)}
+      wide={longestLine(blocks) > columnChars()}
     >
-      <pre className="overflow-x-auto p-4 font-mono text-[0.8125rem] leading-6 text-gray-400 sm:p-5 sm:text-sm">
+      {/* 24 px lines at both sizes: `text-sm` alone would reset it to 20 px. */}
+      <pre className="overflow-x-auto p-4 font-mono text-[0.8125rem] leading-6 text-gray-400 sm:p-5 sm:text-sm sm:leading-6">
         <code>
           {blocks.map((block, i) => {
             switch (block.kind) {
