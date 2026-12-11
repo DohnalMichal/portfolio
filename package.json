@@ -10,6 +10,7 @@
     "start": "next start",
     "lint": "biome lint ./src",
     "lint:fix": "biome lint --write ./src",
+    "cv": "node scripts/build-cv.mjs",
     "format": "prettier . --write '**/*.{js,ts,tsx,json,css}' --ignore-unknown"
   },
   "dependencies": {
