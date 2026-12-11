@@ -29,7 +29,9 @@ export const ProjectsCards = ({
 }: Props) => (
   <div
     className={cn(
-      "relative grid grid-cols-1 py-10 md:grid-cols-2 lg:grid-cols-3",
+      // Two by two, the cards on the page's edge lines: each item's p-2
+      // (the hover highlight's margin) reaches past them.
+      "relative -mx-2 mt-6 grid grid-cols-1 md:grid-cols-2",
       className,
     )}
   >
@@ -43,11 +45,11 @@ export const ProjectsCards = ({
         <Card>
           <div className="flex h-full flex-col justify-between">
             <div>
-              <Heading className="mt-4 font-bold tracking-wide text-gray-100">
+              <Heading className="text-xl font-semibold text-gray-100">
                 {item.title}
               </Heading>
 
-              <p className="mt-8 text-sm leading-relaxed tracking-wide text-gray-400">
+              <p className="mt-3 text-base leading-7 text-gray-400">
                 {item.description}
               </p>
               <div className="mt-4 flex flex-row gap-2">
@@ -144,12 +146,12 @@ export const Card = ({
   return (
     <div
       className={cn(
-        "relative z-20 h-full w-full overflow-hidden rounded-2xl border-none border-transparent bg-gray-800 p-4 group-hover:border-gray-400",
+        "relative z-20 h-full w-full overflow-hidden rounded-2xl border border-gray-700/60 bg-gray-800 p-6 sm:p-8",
         className,
       )}
     >
       <div className="relative z-50 h-full">
-        <div className="h-full p-4">{children}</div>
+        <div className="h-full">{children}</div>
       </div>
     </div>
   );
