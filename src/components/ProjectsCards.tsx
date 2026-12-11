@@ -69,7 +69,7 @@ export const ProjectsCards = ({
                 <Link
                   href={item.article}
                   aria-label={`${item.title} — read the article`}
-                  className="group flex max-w-fit flex-row items-center gap-2 text-sm text-gray-400 hover:text-gray-500"
+                  className="group flex max-w-fit flex-row items-center gap-2 text-sm text-gray-400 hover:text-gray-100"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -93,7 +93,7 @@ export const ProjectsCards = ({
                 <Link
                   href={item.link}
                   aria-label={`${item.title} — view live (opens in new tab)`}
-                  className="group flex max-w-fit flex-row items-center gap-2 text-sm text-gray-400 hover:text-gray-500"
+                  className="group flex max-w-fit flex-row items-center gap-2 text-sm text-gray-400 hover:text-gray-100"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -119,7 +119,7 @@ export const ProjectsCards = ({
                 <Link
                   href={item.github}
                   aria-label={`${item.title} — view source on GitHub (opens in new tab)`}
-                  className="group flex max-w-fit flex-row items-center gap-2 text-sm text-gray-400 hover:text-gray-500"
+                  className="group flex max-w-fit flex-row items-center gap-2 text-sm text-gray-400 hover:text-gray-100"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
