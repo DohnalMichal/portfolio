@@ -13,33 +13,33 @@ interface TimelineEntry {
  * scroll-driven animations show the completed line.
  */
 export const Timeline = ({ data }: { data: TimelineEntry[] }) => (
-  <div className="font-sans w-full bg-gray-900 md:px-10">
-    <div className="mx-auto max-w-7xl">
-      <p className="max-w-sm text-sm text-gray-300 md:text-base">
+  <div className="w-full bg-gray-900">
+    <div>
+      <p className="text-base leading-7 text-gray-300 md:text-lg md:leading-8">
         What I&apos;ve been up to:
       </p>
     </div>
 
-    <div className="timeline relative mx-auto max-w-7xl pb-20">
+    <div className="timeline relative pb-20">
       {data.map((item) => (
         <div
           key={item.title}
-          className="flex justify-start pt-10 first:pt-8 md:gap-10 md:pt-40 first:md:pt-20"
+          className="flex justify-start pt-10 first:pt-8 lg:gap-10 lg:pt-16 first:lg:pt-12"
         >
-          <div className="top-40 z-40 flex max-w-xs flex-col items-center self-start md:w-full md:flex-row lg:max-w-sm">
+          <div className="z-40 flex flex-col items-center self-start lg:w-72 lg:shrink-0 lg:flex-row">
             <div
               aria-hidden="true"
               className="absolute left-3 flex h-10 w-10 items-center justify-center rounded-full bg-gray-950 md:left-3"
             >
               <div className="timeline-dot h-4 w-4 rounded-full border p-2" />
             </div>
-            <h2 className="hidden text-nowrap text-xl font-bold text-gray-100 md:block md:pl-20 md:text-4xl">
+            <h2 className="hidden text-nowrap text-3xl font-bold tracking-tight text-gray-100 lg:block lg:pl-20">
               {item.title}
             </h2>
           </div>
 
-          <div className="relative z-50 w-full pl-20 pr-4 md:pl-4">
-            <h2 className="mb-4 block text-left text-2xl font-bold text-gray-100 md:hidden">
+          <div className="relative z-50 w-full max-w-[38rem] pl-20 lg:max-w-[34rem] lg:pl-0 lg:pt-1.5">
+            <h2 className="mb-2 block text-left text-2xl font-bold tracking-tight text-gray-100 lg:hidden">
               {item.title}
             </h2>
             {item.content}
