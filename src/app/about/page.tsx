@@ -73,12 +73,12 @@ export default function AboutPage() {
             Hi, I am Michal, a Frontend Developer with a background in{" "}
             <strong>React</strong>, <strong>TypeScript</strong>, and modern web
             technologies. I started programming in elementary school, when my
-            father gave me a book titled
-            <i>&quot;Tvorba WWW stránek pro úplné začátečníky&quot;</i>{" "}
-            (Creating Websites for Complete Beginners). The book taught me the
-            basics of web development and made me even more interested in
-            computers and programming. This book and my love for video games
-            made me sure that I wanted to become a programmer.
+            father gave me a book titled{" "}
+            <i>“Tvorba WWW stránek pro úplné začátečníky”</i> (Creating Websites
+            for Complete Beginners). The book taught me the basics of web
+            development and made me even more interested in computers and
+            programming. This book and my love for video games made me sure that
+            I wanted to become a programmer.
           </p>
           <p className="mt-6 max-w-[38rem]">
             I learned the basics of programming and technology at the Secondary

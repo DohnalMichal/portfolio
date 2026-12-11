@@ -3,7 +3,7 @@ export const WORK_EXPERIENCE_ITEMS = [
     logo: "/companies/customink.svg",
     company: "Custom Ink",
     role: "Senior Software Engineer",
-    date: "Sep 2026 - Present",
+    date: "Sep 2026 – Present",
     place: "Remote",
     bullets: [
       "Connected Figma to production code: fixed and published Code Connect mappings, and built an MCP server tool that lets AI coding assistants turn Figma designs into the correct design-system components.",
@@ -16,7 +16,7 @@ export const WORK_EXPERIENCE_ITEMS = [
     company: "Direct",
     companyFull: "Direct Pojišťovna",
     role: "Frontend Developer",
-    date: "Aug 2024 - Aug 2026",
+    date: "Aug 2024 – Aug 2026",
     place: "Brno, Czech Republic",
     bullets: [
       "Developed and optimized interactive web forms for insurance applications with frontend technologies such as React, Next.js, and Tailwind CSS.",
@@ -30,7 +30,7 @@ export const WORK_EXPERIENCE_ITEMS = [
     logo: "/companies/coderslab.svg",
     company: "Coders Lab",
     role: "Lecturer & Mentor",
-    date: "Mar 2025 - Sep 2025",
+    date: "Mar 2025 – Sep 2025",
     place: "Remote",
     bullets: [
       "Gave lectures and workshops on HTML, CSS, JavaScript (ES6+), and React.",
@@ -41,7 +41,7 @@ export const WORK_EXPERIENCE_ITEMS = [
     logo: "/companies/maptiler.png",
     company: "MapTiler",
     role: "Frontend Developer",
-    date: "Nov 2022 - Jul 2024",
+    date: "Nov 2022 – Jul 2024",
     place: "Brno, Czech Republic",
     bullets: [
       "Helped build an online map editing tool with TypeScript and React. Focused on improving its user experience and features.",
@@ -53,7 +53,7 @@ export const WORK_EXPERIENCE_ITEMS = [
     logo: "/companies/inqool.png",
     company: "InQool",
     role: "Frontend Developer",
-    date: "Apr 2021 - Oct 2022",
+    date: "Apr 2021 – Oct 2022",
     place: "Brno, Czech Republic",
     bullets: [
       "Developed frontends for several large projects with TypeScript and React. Clients included Telekom SK, Olomoucký kraj, and Národní knihovna ČR.",
@@ -64,7 +64,7 @@ export const WORK_EXPERIENCE_ITEMS = [
     logo: "/companies/ibm.png",
     company: "IBM",
     role: "Intern",
-    date: "Oct 2020 - Feb 2021",
+    date: "Oct 2020 – Feb 2021",
     place: "Brno, Czech Republic",
     bullets: [
       "Developed components for an internal dashboard application at IBM using Angular.",

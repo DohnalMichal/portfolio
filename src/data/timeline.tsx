@@ -164,9 +164,8 @@ export const TIMELINE_DATA = [
         <h3 className="text-xl font-semibold text-gray-100">The Spark</h3>
         <p className="mt-2 text-base leading-7 text-gray-400">
           Discovered coding through the book{" "}
-          <i>&quot;Tvorba WWW stránek pro úplné začátečníky&quot;</i> (Creating
-          Websites for Complete Beginners), which sparked my interest in web
-          development.
+          <i>“Tvorba WWW stránek pro úplné začátečníky”</i> (Creating Websites
+          for Complete Beginners), which sparked my interest in web development.
         </p>
       </>
     ),
