@@ -18,10 +18,10 @@ export default function ProjectsPage() {
       className="min-h-screen antialiased"
     >
       <div className="relative mx-auto flex max-w-5xl flex-col justify-start px-8 md:mt-20">
-        <h1 className="text-left font-bold text-gray-100 sm:text-xl md:text-4xl lg:h-24 lg:text-5xl">
+        <h1 className="text-left text-4xl font-bold tracking-tight text-gray-100 lg:text-5xl">
           Projects
         </h1>
-        <p className="mt-4 max-w-2xl text-sm leading-loose tracking-wide text-gray-400 md:text-base">
+        <p className="mt-4 max-w-2xl text-base leading-7 text-gray-400">
           A collection of things that I built.
         </p>
         <ProjectsCards items={PROJECTS} className="mt-10" headingLevel="h2" />
