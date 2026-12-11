@@ -194,20 +194,6 @@ Every object in the flat is one entry in a JSON file: type, position, rotation, 
 
 An agent that built something is not the best judge of it. So I asked for an independent reviewer: a new agent that had not built anything, with a clear task: check that we follow the right three.js patterns, and make the code readable for humans. It found real problems: GPU memory that was never freed, about 1,800 draw calls in the overview, shadows redrawn in every frame, and a development server that trusted anyone on my Wi-Fi. Most of the work on the last day came from its list.
 
-## The Numbers
-
-- **Time:** 7 days, 3–9 December 2026, with breaks
-- **What I wrote:** one brief of 4,600 words, then about 70 messages
-- **Models:** Claude Fable 5.2 for most of it, Claude Opus 5.5 for the last round
-- **Subagents:** 41, up to 12 at the same time
-- **Model turns:** about 4,200
-- **Tool calls:** about 5,900 (shell commands, file edits, web searches, screenshots)
-- **Tokens written:** about 5.9 million
-- **Commits:** 137
-- **Code:** about 47,000 lines of TypeScript and JavaScript, with 650 tests
-- **In the flat:** 101 objects
-- **Real devices:** two IKEA bulbs, an IKEA plug, an IKEA air-quality sensor and a TP-Link LED strip
-
 ## What I Learned
 
 1. **The brief is the product.** Time spent on the brief saves days of corrections. Write down facts, constraints and what "done" means.

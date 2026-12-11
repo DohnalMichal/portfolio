@@ -37,7 +37,7 @@ export const ARTICLES: Article[] = [
     title: "Building a 3D Twin of My Flat with an AI Agent",
     slug: FLAT_IN_3D,
     description:
-      "How I planned, prompted and steered Claude Code to build a low-poly 3D model of my flat that follows the real sun and switches my real lamps: the brief, the workflow, the mistakes and the numbers.",
+      "How I planned, prompted and steered Claude Code to build a low-poly 3D model of my flat that follows the real sun and switches my real lamps: the brief, the workflow and the mistakes.",
   },
 ];
 
