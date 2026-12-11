@@ -124,8 +124,8 @@ function componentsFor(images: ArticleImages): Components {
         <div
           className={
             layout === "pair"
-              ? "not-prose my-10 grid gap-4 sm:grid-cols-2 lg:-mx-20"
-              : "not-prose my-10 lg:-mx-20"
+              ? "not-prose my-10 grid gap-4 sm:grid-cols-2 lg:-mx-16 [h2+&]:mt-4 [h3+&]:mt-4"
+              : "not-prose my-10 lg:-mx-16 [h2+&]:mt-4 [h3+&]:mt-4"
           }
         >
           {content.map((img) => {
