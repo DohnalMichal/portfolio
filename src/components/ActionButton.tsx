@@ -7,7 +7,12 @@ type Props = {
   download?: string;
 };
 
-export const ActionButton = ({ className, children, href, download }: Props) => (
+export const ActionButton = ({
+  className,
+  children,
+  href,
+  download,
+}: Props) => (
   <a
     href={href}
     download={download}
@@ -16,7 +21,7 @@ export const ActionButton = ({ className, children, href, download }: Props) => 
       className,
     )}
   >
-    <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]" />
+    <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] motion-reduce:animate-none" />
     <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-gray-900 px-4 py-1 text-sm font-semibold text-gray-100 backdrop-blur-3xl hover:bg-gray-800">
       {children}
     </span>

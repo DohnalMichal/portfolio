@@ -133,19 +133,22 @@ body {
   border-color: #3b82f6;
   background-color: #3b82f6;
 }
-@supports (animation-timeline: view()) {
-  .timeline-progress {
-    transform-origin: top;
-    animation: tl-grow linear both;
-    animation-timeline: --timeline;
-    animation-range: cover calc(100vh - var(--tl-line)) cover
-      calc(100% - var(--tl-line) - 5rem);
-  }
-  .timeline-dot {
-    animation: tl-dot linear both;
-    animation-timeline: view();
-    animation-range: cover calc(100vh - var(--tl-line) - 0.75rem) cover
-      calc(100vh - var(--tl-line) + 0.5rem);
+/* With reduced motion the line and dots rest, complete. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timeline-progress {
+      transform-origin: top;
+      animation: tl-grow linear both;
+      animation-timeline: --timeline;
+      animation-range: cover calc(100vh - var(--tl-line)) cover
+        calc(100% - var(--tl-line) - 5rem);
+    }
+    .timeline-dot {
+      animation: tl-dot linear both;
+      animation-timeline: view();
+      animation-range: cover calc(100vh - var(--tl-line) - 0.75rem) cover
+        calc(100vh - var(--tl-line) + 0.5rem);
+    }
   }
 }
 @keyframes tl-grow {

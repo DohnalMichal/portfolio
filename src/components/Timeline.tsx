@@ -10,7 +10,7 @@ interface TimelineEntry {
  * timeline (`--timeline`, see globals.css): the progress line grows so that
  * its tip stays on a fixed reading line, and each dot lights up as it crosses
  * that same line, so tip and dots always agree. Browsers without
- * scroll-driven animations show the completed line.
+ * scroll-driven animations, and reduced motion, show the completed line.
  */
 export const Timeline = ({ data }: { data: TimelineEntry[] }) => (
   <div className="w-full bg-gray-900">
