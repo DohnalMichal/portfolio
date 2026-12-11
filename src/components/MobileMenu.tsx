@@ -28,7 +28,7 @@ export const MobileMenu = ({ cvButton }: { cvButton: ReactNode }) => {
         aria-label="Open navigation menu"
         aria-expanded={isOpen}
         aria-controls={MOBILE_MENU_ID}
-        className="h-6 w-6 cursor-pointer text-gray-100 transition-all duration-100 hover:text-gray-400"
+        className="-m-2.5 flex h-11 w-11 cursor-pointer items-center justify-center text-gray-100 transition-all duration-100 hover:text-gray-400"
         onClick={open}
       >
         <svg
@@ -59,7 +59,7 @@ export const MobileMenu = ({ cvButton }: { cvButton: ReactNode }) => {
         <button
           type="button"
           aria-label="Close navigation menu"
-          className="absolute right-8 top-8 h-6 w-6 text-gray-100 transition-all duration-100 hover:text-gray-400"
+          className="absolute right-[1.375rem] top-[1.375rem] flex h-11 w-11 items-center justify-center text-gray-100 transition-all duration-100 hover:text-gray-400"
           onClick={close}
         >
           <svg
