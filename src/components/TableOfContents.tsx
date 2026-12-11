@@ -1,5 +1,6 @@
 "use client";
 
+import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 
 export type TocHeading = { id: string; text: string; depth: 2 | 3 };
@@ -65,9 +66,11 @@ const Links = ({
           href={`#${heading.id}`}
           aria-current={heading.id === current ? "location" : undefined}
           onClick={onNavigate}
-          className={`-ml-px block border-l border-transparent py-1.5 pr-2 text-gray-400 transition-colors hover:text-gray-100 aria-[current=location]:border-blue-400 aria-[current=location]:text-gray-100 ${
-            heading.depth === 3 ? "pl-7" : "pl-4"
-          }`}
+          className={clsx(
+            // 40 px rows in the bar's menu (touch); 32 px in the sidebar.
+            "-ml-px block border-l border-transparent py-1.5 pr-2 text-gray-400 transition-colors hover:text-gray-100 aria-[current=location]:border-blue-400 aria-[current=location]:text-gray-100 max-lg:py-2.5",
+            heading.depth === 3 ? "pl-7" : "pl-4",
+          )}
         >
           {heading.text}
         </a>
@@ -80,8 +83,9 @@ const Links = ({
  * The article's sections. The links are plain anchors, so they work before
  * (and without) JavaScript; the script only marks the section being read.
  *
- * Wide screens: a sticky sidebar beside the article. Narrower screens: a
- * sticky bar that names the current section and opens the list.
+ * From lg: a sticky sidebar beside the article, ending on the navbar's right
+ * line. Narrower screens: a sticky bar that names the current section and
+ * opens the list.
  */
 export const TableOfContents = ({ headings }: { headings: TocHeading[] }) => {
   const current = useCurrentHeading(headings);
@@ -91,14 +95,21 @@ export const TableOfContents = ({ headings }: { headings: TocHeading[] }) => {
   return (
     <nav
       aria-label="On this page"
-      className="not-prose sticky top-3 z-20 my-8 text-sm xl:absolute xl:inset-y-0 xl:left-full xl:my-0 xl:ml-28 xl:w-48"
+      className="not-prose sticky top-3 z-20 my-8 text-sm lg:absolute lg:inset-y-0 lg:left-full lg:my-0 lg:ml-24 lg:w-48"
     >
       <details
         ref={menu}
-        className="group relative rounded-2xl border border-gray-700/60 bg-gray-800/95 shadow-lg shadow-black/30 xl:hidden"
+        className="group relative rounded-2xl border border-gray-700/60 bg-gray-800 shadow-lg shadow-black/30 lg:hidden"
       >
         <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
-          <span className="shrink-0 text-xs font-semibold uppercase tracking-wider text-gray-400">
+          {/* On a phone the current section needs the room: the label stays
+              for screen readers. */}
+          <span
+            className={clsx(
+              "shrink-0 text-[13px] font-medium text-gray-400",
+              currentText && "max-sm:sr-only",
+            )}
+          >
             On this page
           </span>
           <span className="truncate text-gray-100">{currentText}</span>
@@ -124,8 +135,8 @@ export const TableOfContents = ({ headings }: { headings: TocHeading[] }) => {
         </div>
       </details>
 
-      <div className="sticky top-8 hidden max-h-[calc(100vh-4rem)] overflow-y-auto xl:block">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
+      <div className="sticky top-8 hidden max-h-[calc(100vh-4rem)] overflow-y-auto lg:block">
+        <p className="mb-3 text-[13px] font-medium text-gray-400">
           On this page
         </p>
         <Links headings={headings} current={current} />
