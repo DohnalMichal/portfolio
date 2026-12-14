@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://www.michaldohnal.dev";
 export const SITE_NAME = "Michal Dohnal's Portfolio";
 export const AUTHOR_NAME = "Michal Dohnal";
+/** The home page's title: the name, then the role recruiters search for. */
+export const HOME_TITLE = `${AUTHOR_NAME} – Senior Software Engineer, Design Systems`;
 export const DEFAULT_DESCRIPTION = "My projects, skills, and work experience.";
 export const SOCIAL_LINKS = {
   linkedin: "https://www.linkedin.com/in/michal-dohnal/",
@@ -31,9 +33,9 @@ export function pageMetadata({
   type = "website",
   publishedTime,
 }: PageMetadataInput): Metadata {
-  const fullTitle = title ? `${title} | ${AUTHOR_NAME}` : AUTHOR_NAME;
+  const fullTitle = title ? `${title} | ${AUTHOR_NAME}` : HOME_TITLE;
   return {
-    title: title ?? { absolute: AUTHOR_NAME },
+    title: title ?? { absolute: HOME_TITLE },
     description,
     alternates: { canonical: path },
     openGraph: {

@@ -32,7 +32,16 @@ const PERSON = {
   image: `${SITE_URL}/me.jpeg`,
   jobTitle: currentRole.role,
   worksFor: { "@type": "Organization", name: currentRole.company },
-  knowsAbout: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+  knowsAbout: [
+    "Design systems",
+    "Design tokens",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "Figma",
+    "Web accessibility",
+  ],
   sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github],
 };
 
@@ -55,7 +64,8 @@ const STRUCTURED_DATA = {
 const STABLE_WORDS = [
   { text: "I" },
   { text: "build" },
-  { text: "everything" },
+  { text: "design" },
+  { text: "systems" },
   { text: "with" },
 ];
 
@@ -65,6 +75,7 @@ const ROTATING_WORDS = [
   { text: "AI.", className: "text-blue-500" },
   { text: "React.", className: "text-blue-500" },
   { text: "TypeScript.", className: "text-blue-500" },
+  { text: "Figma.", className: "text-blue-500" },
   { text: "Claude Code.", className: "text-blue-500" },
   { text: "everything.", className: "text-blue-500" },
 ];
