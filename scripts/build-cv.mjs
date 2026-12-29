@@ -2,18 +2,21 @@
 //
 //   yarn cv
 //     Writes public/Michal-Dohnal-CV.pdf, the copy the site serves. It has no
-//     phone number or email address, so scrapers can't collect them.
+//     phone number or email address, so scrapers can't collect them, and it is
+//     in lowercase like the site.
 //
 //   CV_EMAIL=… CV_PHONE=… yarn cv
 //     Adds a line with the email address and phone number, and writes
 //     cv/private/Michal-Dohnal-CV.pdf instead, a copy to send with
-//     applications. cv/private/ is git-ignored.
+//     applications. cv/private/ is git-ignored. It keeps normal case, which
+//     applicant-tracking software reads more reliably.
 //
 // Set CHROME_PATH if Chrome isn't installed in the default macOS location.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { lower } from "../src/lib/lower.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const chrome =
@@ -39,9 +42,21 @@ const contact = [
   .join("\n");
 const contactLine = contact ? `<p class="contact">${contact}</p>` : "";
 
-const html = fs
+/** Lowercases the text of the page's body, not its tags. */
+const lowerBody = (page) => {
+  const start = page.indexOf("<body>");
+  return (
+    page.slice(0, start) +
+    page
+      .slice(start)
+      .replace(/>[^<]+</g, (text) => `>${lower(text.slice(1, -1))}<`)
+  );
+};
+
+const source = fs
   .readFileSync(path.join(root, "cv/cv.html"), "utf8")
   .replace("<!-- PRIVATE_CONTACT -->", contactLine);
+const html = isPrivate ? source : lowerBody(source);
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "cv-"));
 const tmpHtml = path.join(tmpDir, "cv.html");

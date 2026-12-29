@@ -1,8 +1,9 @@
 <!doctype html>
 <!--
   Source of public/Michal-Dohnal-CV.pdf. Edit this file, then run `yarn cv`
-  (see scripts/build-cv.mjs). Keep it to one page, and keep every claim in
-  step with src/data/workExperience.ts.
+  (see scripts/build-cv.mjs). Write it in normal case: the script lowercases the
+  public copy, like the site. Keep it to one page, and keep every claim in step
+  with src/data/home.ts.
 -->
 <html lang="en">
   <head>
@@ -13,170 +14,134 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block"
+      href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@400;600&display=block"
     />
     <style>
+      /* The site's system on paper: one typeface, black on white, section
+         titles on the left edge and everything to read on one axis. */
       @page {
         size: A4;
-        margin: 10mm 14mm 9mm;
+        margin: 13mm 16mm 10mm;
       }
-
       :root {
-        --ink: #111827;
-        --text: #1f2937;
-        --muted: #4b5563;
-        --rule: #d1d5db;
-        --accent: #2563eb;
+        --quiet: #666;
+        --axis: 27mm;
       }
-
       * {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
-
       body {
-        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
-        font-size: 8.9pt;
+        font-family: "Brygada 1918", Georgia, serif;
+        font-size: 9.3pt;
         line-height: 1.34;
-        color: var(--text);
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        color: #000;
       }
-
       a {
         color: inherit;
-        text-decoration: none;
+        text-decoration: underline;
+        text-decoration-color: #aaa;
+        text-decoration-thickness: 0.5pt;
+        text-underline-offset: 0.18em;
       }
-
-      header h1 {
-        font-size: 22pt;
-        font-weight: 800;
-        line-height: 1.1;
-        letter-spacing: -0.02em;
-        color: var(--ink);
+      h1 {
+        margin-left: -0.03em;
+        font-size: 35pt;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.03em;
       }
-
-      .headline {
-        margin-top: 1pt;
-        font-size: 10.5pt;
-        font-weight: 600;
-        color: var(--accent);
-      }
-
       .contact {
-        margin-top: 3pt;
-        font-size: 8.4pt;
-        font-weight: 500;
-        color: var(--muted);
+        margin-top: 7pt;
+        color: var(--quiet);
       }
-
       .contact span {
+        margin-right: 11pt;
         white-space: nowrap;
       }
-
-      .contact span + span::before {
-        content: "·";
-        margin: 0 6pt;
-        color: var(--rule);
+      .contact a {
+        text-decoration: none;
       }
-
+      .lead {
+        margin: 13pt 0 5pt;
+        font-size: 13.4pt;
+        line-height: 1.2;
+        letter-spacing: -0.012em;
+      }
+      .summary {
+        padding-left: var(--axis);
+      }
       section {
-        margin-top: 7pt;
+        display: grid;
+        grid-template-columns: var(--axis) 1fr;
+        align-items: baseline;
+        margin-top: 11pt;
       }
-
+      section > * {
+        grid-column: 2;
+      }
       h2 {
-        padding-bottom: 1.5pt;
-        margin-bottom: 4pt;
-        border-bottom: 1.5pt solid var(--ink);
-        font-size: 9.2pt;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--ink);
+        grid-column: 1;
+        font-size: inherit;
+        font-weight: 400;
       }
-
-      .job {
+      article + article {
+        margin-top: 6pt;
+      }
+      article {
         break-inside: avoid;
       }
-
-      .job + .job {
-        margin-top: 4pt;
-        padding-top: 4pt;
-        border-top: 0.75pt dashed var(--rule);
-      }
-
-      .row {
+      .job {
         display: flex;
-        justify-content: space-between;
         align-items: baseline;
-        gap: 12pt;
+        gap: 6pt;
+        color: var(--quiet);
       }
-
       h3 {
-        display: inline;
-        font-size: 9.6pt;
-        font-weight: 700;
-        color: var(--ink);
+        font-size: 12pt;
+        font-weight: 400;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        color: #000;
       }
-
-      .company {
-        font-weight: 600;
-        color: var(--accent);
+      .when {
+        margin-left: auto;
       }
-
-      .meta {
-        flex-shrink: 0;
-        font-size: 8.3pt;
-        font-weight: 500;
-        color: var(--muted);
+      p,
+      li,
+      dd {
+        text-wrap: pretty;
       }
-
-      .scope {
-        margin-top: 1pt;
-        font-style: italic;
-        color: var(--muted);
-      }
-
       ul {
-        margin-top: 2pt;
-        padding-left: 11pt;
+        padding-left: 8pt;
+        list-style: "– ";
       }
-
-      li + li {
+      li {
         margin-top: 1pt;
       }
-
       li::marker {
-        color: var(--muted);
+        color: var(--quiet);
       }
-
-      strong {
-        font-weight: 600;
-        color: var(--ink);
-      }
-
-      .skills {
+      dl {
         display: grid;
-        grid-template-columns: max-content 1fr;
-        gap: 1.5pt 10pt;
+        grid-template-columns: 25mm 1fr;
+        row-gap: 1pt;
       }
-
-      .skills dt {
-        font-weight: 600;
-        color: var(--ink);
+      dt {
+        color: var(--quiet);
       }
     </style>
   </head>
+
   <body>
     <header>
       <h1>Michal Dohnal</h1>
-      <p class="headline">
-        Senior Software Engineer · Design Systems · React &amp; TypeScript
-      </p>
       <p class="contact">
-        <span>Brno, Czechia · Remote</span>
-        <span><a href="https://michaldohnal.dev">michaldohnal.dev</a></span>
+        <span>Senior Software Engineer</span>
+        <span>Brno, Czechia, or remote</span>
+        <br />
+        <span><a href="https://www.michaldohnal.dev">michaldohnal.dev</a></span>
         <span
           ><a href="https://www.linkedin.com/in/michal-dohnal/"
             >linkedin.com/in/michal-dohnal</a
@@ -189,234 +154,193 @@
         >
       </p>
       <!-- PRIVATE_CONTACT -->
+      <div class="summary">
+        <p class="lead">
+          I build software with AI agents, and tools that make them better at
+          it.
+        </p>
+        <p>
+          5+ years in the shared layer other engineers build on: design systems,
+          component libraries, tooling and CI. I orchestrate multi-agent
+          workflows from first brief to production. I am not tied to one
+          language or framework: I choose the stack that fits the problem, and
+          learn what I don't know yet.
+        </p>
+      </div>
     </header>
 
     <section>
-      <h2>Summary</h2>
-      <p>
-        5+ years of React and TypeScript, with a track record in the shared
-        layer other engineers build on: component libraries, design systems,
-        testing and CI. I made Custom Ink's design system usable by AI coding
-        assistants, introduce team-wide practices (end-to-end tests, coding
-        standards, PR quality gates, AI-agent conventions) and mentor
-        developers.
-      </p>
+      <h2>Work</h2>
+      <div>
+        <article>
+          <div class="job">
+            <h3>Custom Ink</h3>
+            <span>Senior Software Engineer, Design System team</span>
+            <span class="when">Sep 2026 – now</span>
+          </div>
+          <ul>
+            <li>
+              Built the AI-native layer of the design system: Figma Code Connect
+              mappings and an MCP server tool that tell coding agents such as
+              Claude Code which component matches each Figma element.
+            </li>
+            <li>
+              Taught the repo's AI agents our conventions with Claude skills,
+              review-bot rules and a shared glossary, tested blind with fresh
+              agents before and after.
+            </li>
+            <li>
+              Automating Figma publishing in the release process, checked by a
+              CI dry run.
+            </li>
+            <li>
+              Cut the Jest job's pre-test build by 76% and CI npm install time
+              by 42%, and brought 1,046 extension tests into CI for the first
+              time.
+            </li>
+            <li>
+              Added bundle-size reports and a WCAG 2.1 AA accessibility scan to
+              every pull request, and cut open Dependabot alerts from 464 to 40.
+            </li>
+          </ul>
+        </article>
+
+        <article>
+          <div class="job">
+            <h3>Direct Pojišťovna</h3>
+            <span>Frontend Developer</span>
+            <span class="when">Aug 2024 – Aug 2026</span>
+          </div>
+          <ul>
+            <li>
+              Maintained and integrated two parallel design systems, legacy and
+              rebranded, across multiple applications through a company-wide
+              rebrand.
+            </li>
+            <li>
+              Designed frontend architecture and component APIs for insurance
+              forms and internal tools, and introduced the team's coding
+              standards.
+            </li>
+            <li>
+              Improved performance: 76% lighter images, 55% lower LCP, 48% less
+              blocking time.
+            </li>
+          </ul>
+        </article>
+
+        <article>
+          <div class="job">
+            <h3>Coders Lab</h3>
+            <span>Lecturer and Mentor</span>
+            <span class="when">Mar 2025 – Sep 2025</span>
+          </div>
+          <ul>
+            <li>
+              Taught modern web development in lectures and hands-on workshops,
+              and mentored students through code reviews.
+            </li>
+          </ul>
+        </article>
+
+        <article>
+          <div class="job">
+            <h3>MapTiler</h3>
+            <span>Frontend Developer</span>
+            <span class="when">Nov 2022 – Jul 2024</span>
+          </div>
+          <ul>
+            <li>
+              Built complex, interactive features for an online map editor, and
+              co-built a Progressive Web App for map previews.
+            </li>
+            <li>
+              Expanded the product's internal component library and implemented
+              end-to-end testing.
+            </li>
+          </ul>
+        </article>
+
+        <article>
+          <div class="job">
+            <h3>InQool</h3>
+            <span>Frontend Developer</span>
+            <span class="when">Apr 2021 – Oct 2022</span>
+          </div>
+          <ul>
+            <li>
+              Built frontends for clients including Telekom, Olomoucký kraj and
+              the Czech National Library, and introduced end-to-end testing.
+            </li>
+          </ul>
+        </article>
+
+        <article>
+          <div class="job">
+            <h3>IBM</h3>
+            <span>Intern, internal dashboards in Angular</span>
+            <span class="when">Oct 2020 – Feb 2021</span>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section>
-      <h2>Experience</h2>
-
-      <article class="job">
-        <div class="row">
-          <div>
-            <h3>Senior Software Engineer,</h3>
-            <span class="company">Custom Ink · Design System team</span>
-          </div>
-          <span class="meta">Remote · Sep 2026 – Present</span>
-        </div>
-        <p class="scope">
-          Build and release the design system (components, design tokens and
-          tooling) that Custom Ink's product teams ship with.
-        </p>
-        <ul>
-          <li>
-            <strong
-              >Made the design system readable by AI coding assistants:</strong
+      <h2>Projects</h2>
+      <article>
+        <div class="job">
+          <h3>
+            <a
+              href="https://www.michaldohnal.dev/blog/building-a-3d-twin-of-my-flat-with-ai"
+              >My Home in 3D</a
             >
-            published Figma Code Connect mappings and added an MCP server tool
-            that tells assistants such as Claude Code which component matches
-            each Figma element.
-          </li>
-          <li>
-            Automating Figma publishing in the release process: a CI dry run
-            compares every mapping with Figma, and the release publishes the
-            snippets as its last step.
-          </li>
-          <li>
-            Taught the repo's AI agents our conventions (Claude skills for API
-            design, review-bot rules and a shared glossary), tested blind with
-            fresh agents before and after.
-          </li>
-          <li>
-            Cut the Jest job's pre-test build from 39.5&nbsp;s to 9.5&nbsp;s
-            <strong>(−76%)</strong> and CI npm install time by
-            <strong>42%</strong>; brought <strong>1,046 extension tests</strong>
-            into CI for the first time.
-          </li>
-          <li>
-            Added bundle-size reports and a WCAG 2.1 AA accessibility scan to
-            every pull request.
-          </li>
-          <li>
-            Cut open Dependabot alerts from 464 to 40 <strong>(−91%)</strong>:
-            pruned unused lockfiles, upgraded dependencies, triaged the rest.
-          </li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="row">
-          <div>
-            <h3>Frontend Developer,</h3>
-            <span class="company">Direct Pojišťovna</span>
-          </div>
-          <span class="meta">Brno, Czechia · Aug 2024 – Aug 2026</span>
+          </h3>
+          <span class="when">2026</span>
         </div>
-        <ul>
-          <li>
-            Maintained and integrated
-            <strong>two parallel design systems</strong>
-            (legacy and rebranded) across multiple applications through a
-            company-wide rebrand, and worked on the migration to the new
-            Tailwind-based system.
-          </li>
-          <li>
-            Designed frontend architecture and component APIs for React/Next.js
-            insurance forms and internal tools on Strapi.
-          </li>
-          <li>
-            Improved frontend performance: <strong>−76% image payload</strong>,
-            <strong>−55% LCP</strong>, −48% TBT, +15 Lighthouse points.
-          </li>
-          <li>
-            Introduced coding standards and best practices that raised the
-            team's code quality and consistency.
-          </li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="row">
-          <div>
-            <h3>Lecturer &amp; Mentor,</h3>
-            <span class="company">Coders Lab</span>
-          </div>
-          <span class="meta">Remote · Mar 2025 – Sep 2025</span>
-        </div>
-        <ul>
-          <li>
-            Taught HTML, CSS, JavaScript and React in lectures and workshops;
-            mentored students through code reviews.
-          </li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="row">
-          <div>
-            <h3>Frontend Developer,</h3>
-            <span class="company">MapTiler</span>
-          </div>
-          <span class="meta">Brno, Czechia · Nov 2022 – Jul 2024</span>
-        </div>
-        <ul>
-          <li>
-            Built features for MapTiler's online map editor in React, Next.js
-            and TypeScript, focused on complex UI interactions.
-          </li>
-          <li>
-            Enhanced and expanded the
-            <strong
-              >internal UI component library used across the product</strong
-            >.
-          </li>
-          <li>
-            Implemented end-to-end testing with Cypress to catch bugs early in
-            development.
-          </li>
-          <li>
-            Co-built a Progressive Web App for map previews, and reviewed
-            teammates' code against our coding standards.
-          </li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="row">
-          <div>
-            <h3>Frontend Developer,</h3>
-            <span class="company">InQool</span>
-          </div>
-          <span class="meta">Brno, Czechia · Apr 2021 – Oct 2022</span>
-        </div>
-        <ul>
-          <li>
-            Built React and TypeScript frontends for clients including Telekom
-            SK, Olomoucký kraj and the Czech National Library.
-          </li>
-          <li>
-            Introduced end-to-end testing to make the delivered projects more
-            reliable.
-          </li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="row">
-          <div>
-            <h3>Intern,</h3>
-            <span class="company">IBM</span>
-          </div>
-          <span class="meta">Brno, Czechia · Oct 2020 – Feb 2021</span>
-        </div>
-        <ul>
-          <li>Built UI components for internal dashboards in Angular.</li>
-        </ul>
+        <p>
+          A 3D model of my flat that switches the real lamps. I wrote the brief
+          and directed up to twelve Claude Code agents at once.
+        </p>
       </article>
     </section>
 
     <section>
       <h2>Skills</h2>
-      <dl class="skills">
-        <dt>Frontend</dt>
+      <dl>
+        <dt>AI</dt>
         <dd>
-          TypeScript, JavaScript, React, Next.js, HTML, CSS, Tailwind CSS,
-          Emotion, MUI, shadcn/ui, Three.js
+          Claude Code, multi-agent orchestration, context engineering, MCP
+          servers
         </dd>
         <dt>Design systems</dt>
         <dd>
-          Component APIs, design tokens, Storybook, Figma, Figma Code Connect,
-          WCAG 2.1 AA accessibility
+          Component APIs, design tokens, Storybook, Figma, Code Connect,
+          accessibility
         </dd>
-        <dt>AI tooling</dt>
-        <dd>Claude Code, MCP servers, Claude skills, AI code-review rules</dd>
-        <dt>Quality &amp; speed</dt>
+        <dt>Stacks so far</dt>
         <dd>
-          Jest, Cypress, CI pipelines, bundle-size reports, Dependabot, Core Web
-          Vitals, Lighthouse
+          TypeScript, JavaScript, React, Next.js, Angular, Three.js, Tailwind
+          CSS, Strapi; Python and Haskell at university
         </dd>
-        <dt>Tools</dt>
-        <dd>Git, GitHub, Bitbucket, Jira, Strapi CMS</dd>
+        <dt>Quality</dt>
+        <dd>Jest, Cypress, CI pipelines, Core Web Vitals, Lighthouse</dd>
       </dl>
     </section>
 
     <section>
       <h2>Education</h2>
       <p>
-        <strong>Informatics, Masaryk University</strong>, Brno · 2020–2022:
-        three semesters, then left to work full-time as a developer.
+        Informatics, Masaryk University, 2020–2022. Three semesters, then left
+        for full-time work.
       </p>
     </section>
 
     <section>
-      <h2>Additional</h2>
-      <dl class="skills">
-        <dt>Writing</dt>
-        <dd>
-          <a
-            href="https://michaldohnal.dev/blog/building-a-3d-twin-of-my-flat-with-ai"
-            ><strong>Building a 3D Twin of My Flat with an AI Agent</strong></a
-          >
-          (2026): how I planned, prompted and steered Claude Code
-        </dd>
-        <dt>Languages</dt>
-        <dd>Czech (native), English (proficient)</dd>
-        <dt>Interests</dt>
-        <dd>
-          Home barista, former national-level rower, powerlifting, motorcycles,
-          travel
-        </dd>
-      </dl>
+      <h2>Also</h2>
+      <p>
+        Czech (native) and English (proficient). Former national-level rower,
+        now powerlifting, motorcycles and good coffee.
+      </p>
     </section>
   </body>
 </html>
