@@ -61,8 +61,8 @@ export default function Home() {
         the agents and check what they make. Away from the screen I make coffee,
         lift weights and ride a motorcycle.
       </p>
-      <Entries title="Projects" items={PROJECTS} />
       <Entries title="Work" items={WORK} />
+      <Entries title="Projects" items={PROJECTS} />
     </main>
   );
 }
