@@ -27,6 +27,11 @@ export const WORK: Entry[] = [
     text: "Frontend Developer. I drove performance and modernization across customer-facing insurance products, through a company-wide rebrand.",
   },
   {
+    name: "Coders Lab",
+    when: "2025",
+    text: "Lecturer and Mentor. I empowered the next generation of engineers, demystifying the craft of modern web development through hands-on workshops and personal mentorship.",
+  },
+  {
     name: "MapTiler",
     when: "2022–2024",
     text: "Frontend Developer. I shaped complex, interactive mapping experiences across web and mobile, and scaled the component library behind them.",
