@@ -29,6 +29,6 @@ export const WORK: Entry[] = [
   {
     name: "MapTiler",
     when: "2022–2024",
-    text: "Frontend Developer. I helped build an online map editor and a Progressive Web App.",
+    text: "Frontend Developer. I shaped complex, interactive mapping experiences across web and mobile, and scaled the component library behind them.",
   },
 ];
