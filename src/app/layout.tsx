@@ -81,6 +81,7 @@ export default function RootLayout({
         <header className="masthead">
           <Link href="/">{AUTHOR_NAME}</Link>
           <nav aria-label="Main">
+            <Link href="/about">About</Link>
             <Link href="/blog">Blog</Link>
             <a href="/Michal-Dohnal-CV.pdf">CV</a>
             <a href={SOCIAL_LINKS.linkedin}>LinkedIn</a>

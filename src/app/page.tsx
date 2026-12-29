@@ -56,10 +56,9 @@ export default function Home() {
     <main id="main-content" className="home">
       <JsonLd data={STRUCTURED_DATA} />
       <h1>{HEADLINE.replace("AI agents", "AI\u00a0agents")}</h1>
-      <p className="about">
+      <p className="intro">
         I am a senior software engineer at Custom Ink. I write the brief, run
-        the agents and check what they make. Away from the screen I make coffee,
-        lift weights and ride a motorcycle.
+        the agents and check what they make.
       </p>
       <Entries title="Work" items={WORK} />
       <Entries title="Projects" items={PROJECTS} />

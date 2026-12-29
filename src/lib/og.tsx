@@ -25,7 +25,7 @@ export async function renderOgImage(title: string) {
           fontFamily: "Brygada 1918",
         }}
       >
-        <div style={{ display: "flex", fontSize: 32 }}>Michal Dohnal</div>
+        <div style={{ display: "flex", fontSize: 32 }}>michal dohnal</div>
         <div
           style={{
             display: "flex",
@@ -34,7 +34,7 @@ export async function renderOgImage(title: string) {
             letterSpacing: "-0.025em",
           }}
         >
-          {title}
+          {title.toLowerCase()}
         </div>
       </div>
     ),
