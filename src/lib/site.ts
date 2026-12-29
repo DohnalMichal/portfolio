@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { lower } from "./lower";
 
 export const SITE_URL = "https://www.michaldohnal.dev";
 export const SITE_NAME = "Michal Dohnal's Portfolio";
@@ -36,9 +37,9 @@ export function pageMetadata({
   type = "website",
   publishedTime,
 }: PageMetadataInput): Metadata {
-  const fullTitle = title ? `${title} | ${AUTHOR_NAME}` : HOME_TITLE;
+  const fullTitle = lower(title ? `${title} | ${AUTHOR_NAME}` : HOME_TITLE);
   return {
-    title: title ?? { absolute: HOME_TITLE },
+    title: title ? lower(title) : { absolute: fullTitle },
     description,
     alternates: { canonical: path },
     openGraph: {
