@@ -11,7 +11,7 @@ export const PROJECTS: Entry[] = [
     name: "My Home in 3D",
     when: "2026",
     href: "/blog/building-a-3d-twin-of-my-flat-with-ai",
-    text: "A 3D model of my flat that switches the real lamps. I wrote the brief and directed up to twelve Claude Code agents at once. It took a week.",
+    text: "A 3D model of my flat that switches the real lamps. I wrote the brief and directed up to twelve Claude Code agents at once.",
   },
 ];
 

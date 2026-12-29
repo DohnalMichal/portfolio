@@ -4,7 +4,7 @@
 
 I wanted a 3D model of my flat that I can turn around like a dollhouse. I also wanted it to be useful: when I click a lamp in the model, the real lamp in my living room should switch on.
 
-I built it in a week with Claude Code, an AI coding agent that works in the terminal. My job was the brief, the answers to its questions, the checks and the corrections. The agents wrote the code. This article explains how that worked: what I asked for, why I asked for it that way, what went wrong, and what I would do again.
+I built it with Claude Code, an AI coding agent that works in the terminal. My job was the brief, the answers to its questions, the checks and the corrections. The agents wrote the code. This article explains how that worked: what I asked for, why I asked for it that way, what went wrong, and what I would do again.
 
 ## What I Wanted
 
@@ -67,7 +67,7 @@ Why I wrote it this way:
 
 - **It gives the agent a role.** The main agent is an orchestrator. It does not build the furniture itself. It writes the shared rules, hands out work packages to subagents, and reviews and merges what they deliver.
 - **Contracts come first.** Before any parallel work, one agent fixes the coordinate system, the data formats and the interfaces. Twelve agents can then work at the same time without inventing twelve different ideas of where "left" is.
-- **It plans for later without building it now.** The real lamps were "Phase 2, not now", but every lamp already went through a device adapter with a fake implementation. A week later, connecting the real lamps meant writing one new adapter, not changing the scene.
+- **It plans for later without building it now.** The real lamps were "Phase 2, not now", but every lamp already went through a device adapter with a fake implementation. Later, connecting the real lamps meant writing one new adapter, not changing the scene.
 - **It gives facts, not guesses.** Room areas from the floor plan, the measured ceiling height, product pages for real dimensions. I also told it which of my numbers were only rough guesses.
 - **It has checkpoints.** At fixed points the agent has to stop, show me screenshots, and wait for my answers.
 - **It says what "done" means**, in checks that can be measured.
@@ -91,9 +91,9 @@ That took 14 minutes.
 
 Each subagent got its own copy of the repository (a git worktree), a short brief, the files it owned and a way to check its own work. One built the kitchen, one the sofa corner, one the desk, one the windows, one the sun and the weather, one the lighting, one the layout editor. At the busiest moment, 12 of them worked at the same time.
 
-The orchestrator read every change, merged it, ran the type check, the linter and the tests, and compared screenshots with my photos. On the first day alone this produced 103 commits.
+The orchestrator read every change, merged it, ran the type check, the linter and the tests, and compared screenshots with my photos. The first round alone produced 103 commits.
 
-![The kitchen wall at the end of the first day, at night: white cabinets, black pendant lamps, wine bottles, a trophy and LEGO models on top of the cabinets, and two framed posters.](day-1.webp "The kitchen at the end of day 1. A few hours earlier it was blue boxes with labels.")
+![The kitchen wall after the first round, at night: white cabinets, black pendant lamps, wine bottles, a trophy and LEGO models on top of the cabinets, and two framed posters.](day-1.webp "The kitchen after the first round. It started as blue boxes with labels.")
 
 ## Step 3: Checkpoints Catch Your Own Mistakes
 
@@ -186,13 +186,13 @@ Every object in the flat is one entry in a JSON file: type, position, rotation, 
 
 "It feels slow" is a fine way to start, but not a way to finish. The agent wrote a performance script that opens the app in a real browser on the Mac's GPU and reports draw calls, triangles and frame time for fixed views. Every optimization had to show numbers before and after, and screenshots to prove that the picture did not change.
 
-- **Day 1:** a frame went from 30 ms to 14 ms in the overview, and from 45 ms to 15 ms from the sofa at night. The scene was ready in 1 second instead of 4.5.
-- **Day 7:** furniture that never moves is merged into one draw call per material, small parts cast no shadows, and shadows are redrawn at most eight times a second. The overview went from 1,823 draw calls to 966, and a full shadow update from 4,003 to 1,777.
+- **First pass:** a frame went from 30 ms to 14 ms in the overview, and from 45 ms to 15 ms from the sofa at night. The scene was ready in 1 second instead of 4.5.
+- **Second pass:** furniture that never moves is merged into one draw call per material, small parts cast no shadows, and shadows are redrawn at most eight times a second. The overview went from 1,823 draw calls to 966, and a full shadow update from 4,003 to 1,777.
 - **The whole time:** the canvas renders only when something changes or moves. With the idle motion switched off, a still flat costs no frames at all.
 
 ## Step 10: A Review with Fresh Eyes
 
-An agent that built something is not the best judge of it. So I asked for an independent reviewer: a new agent that had not built anything, with a clear task: check that we follow the right three.js patterns, and make the code readable for humans. It found real problems: GPU memory that was never freed, about 1,800 draw calls in the overview, shadows redrawn in every frame, and a development server that trusted anyone on my Wi-Fi. Most of the work on the last day came from its list.
+An agent that built something is not the best judge of it. So I asked for an independent reviewer: a new agent that had not built anything, with a clear task: check that we follow the right three.js patterns, and make the code readable for humans. It found real problems: GPU memory that was never freed, about 1,800 draw calls in the overview, shadows redrawn in every frame, and a development server that trusted anyone on my Wi-Fi. Most of the last round of work came from its list.
 
 ## What I Learned
 
