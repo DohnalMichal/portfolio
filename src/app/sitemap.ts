@@ -3,11 +3,11 @@ import { ARTICLES } from "@/data/articles";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const latestArticle = ARTICLES.map((a) => a.date).sort().at(-1);
+  const latestArticle = ARTICLES.map((a) => a.date)
+    .sort()
+    .at(-1);
   return [
     { url: `${SITE_URL}/`, changeFrequency: "monthly", priority: 1 },
-    { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/projects`, changeFrequency: "monthly", priority: 0.8 },
     {
       url: `${SITE_URL}/blog`,
       lastModified: latestArticle,

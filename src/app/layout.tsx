@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { BackgroundBeams } from "@/components/BackgroundBeams";
-import { Navbar } from "@/components/Navbar";
-import { Inter } from "next/font/google";
-import { Footer } from "@/components/Footer";
+import { Brygada_1918 } from "next/font/google";
+import Link from "next/link";
 import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import {
@@ -11,16 +9,18 @@ import {
   DEFAULT_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
+  SOCIAL_LINKS,
 } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"] });
+// One variable file covers every weight the site uses.
+const brygada = Brygada_1918({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: AUTHOR_NAME, template: `%s | ${AUTHOR_NAME}` },
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: ["portfolio", "frontend", "developer"],
+  keywords: ["AI engineer", "software engineer", "AI agents"],
   authors: [{ name: AUTHOR_NAME, url: `${SITE_URL}/` }],
   creator: AUTHOR_NAME,
   publisher: AUTHOR_NAME,
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   other: {
-    "msapplication-TileColor": "#111827",
+    "msapplication-TileColor": "#ffffff",
     "msapplication-TileImage": "/favicon/ms-icon-144x144.png",
   },
 };
@@ -63,8 +63,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#111827",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -73,32 +73,35 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth motion-reduce:scroll-auto">
-      <body className={`${inter.className} bg-gray-900 antialiased`}>
+    <html lang="en">
+      <body className={brygada.className}>
+        <a href="#main-content" className="skip">
+          Skip to content
+        </a>
+        <header className="masthead">
+          <Link href="/">{AUTHOR_NAME}</Link>
+          <nav aria-label="Main">
+            <Link href="/blog">Blog</Link>
+            <a href="/Michal-Dohnal-CV.pdf">CV</a>
+            <a href={SOCIAL_LINKS.linkedin}>LinkedIn</a>
+            <a href={SOCIAL_LINKS.github}>GitHub</a>
+          </nav>
+        </header>
+        {children}
+        <SpeedInsights />
+        {/* Analytics wait until the browser is idle. */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-Z985XLXM5T"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-
             gtag('config', 'G-Z985XLXM5T');
           `}
         </Script>
-        <a
-          href="#main-content"
-          className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-4 focus-visible:top-4 focus-visible:z-[9999] focus-visible:rounded-md focus-visible:bg-gray-800 focus-visible:px-4 focus-visible:py-2 focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-        >
-          Skip to main content
-        </a>
-        <Navbar />
-        {children}
-        <Footer />
-        <BackgroundBeams />
-        <SpeedInsights />
       </body>
     </html>
   );

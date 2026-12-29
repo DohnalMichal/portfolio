@@ -4,8 +4,11 @@ export const SITE_URL = "https://www.michaldohnal.dev";
 export const SITE_NAME = "Michal Dohnal's Portfolio";
 export const AUTHOR_NAME = "Michal Dohnal";
 /** The home page's title: the name, then the role recruiters search for. */
-export const HOME_TITLE = `${AUTHOR_NAME} – Senior Software Engineer, Design Systems`;
-export const DEFAULT_DESCRIPTION = "My projects, skills, and work experience.";
+export const HOME_TITLE = `${AUTHOR_NAME} – Software Engineer Building with AI`;
+export const HEADLINE =
+  "I build software with AI agents, and tools that make them better at it.";
+export const DEFAULT_DESCRIPTION =
+  "Michal Dohnal is a senior software engineer who builds software with AI agents, and tools that make them better at it. Projects, work and writing.";
 export const SOCIAL_LINKS = {
   linkedin: "https://www.linkedin.com/in/michal-dohnal/",
   github: "https://github.com/DohnalMichal",
