@@ -59,7 +59,7 @@ export default function Home() {
       <h1>{lower(HEADLINE).replace("AI agents", "AI\u00a0agents")}</h1>
       <p className="intro">
         {lower(
-          "I am a senior software engineer at Custom Ink. I write the brief, run the agents and check what they make.",
+          "I am a senior software engineer at Custom Ink. I orchestrate multi-agent workflows end to end: context engineering, parallel subagents and human-in-the-loop review, from first brief to production.",
         )}
       </p>
       <Entries title="Work" items={WORK} />
