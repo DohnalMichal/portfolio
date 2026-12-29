@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { AUTHOR_NAME, pageMetadata, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
+import { lower } from "@/lib/lower";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
@@ -28,19 +29,21 @@ export default function AboutPage() {
   return (
     <main id="main-content" className="home">
       <JsonLd data={STRUCTURED_DATA} />
-      <h1>It started with a book from my father.</h1>
+      <h1>it started with a book from my father.</h1>
       <p className="intro">
-        It was called “Creating Websites for Complete Beginners”, and I was in
-        elementary school. I have been building software professionally since
-        2021.
+        {lower(
+          "It was called “Creating Websites for Complete Beginners”, and I was in elementary school. I have been building software professionally since 2021.",
+        )}
       </p>
       <p className="intro">
-        Now I work with AI agents: I write the brief, they write the code, and I
-        check the result.
+        {lower(
+          "Now I work with AI agents: I write the brief, they write the code, and I check the result.",
+        )}
       </p>
       <p className="intro">
-        I used to row at national level. These days I lift weights, ride a
-        Kawasaki Ninja 650 and take my coffee seriously.
+        {lower(
+          "I used to row at national level. These days I lift weights, ride a Kawasaki Ninja 650 and take my coffee seriously.",
+        )}
       </p>
     </main>
   );

@@ -11,6 +11,7 @@ import {
   SITE_URL,
   SOCIAL_LINKS,
 } from "@/lib/site";
+import { lower } from "@/lib/lower";
 
 // One variable file covers every weight the site uses.
 const brygada = Brygada_1918({ subsets: ["latin"], display: "swap" });
@@ -76,16 +77,16 @@ export default function RootLayout({
     <html lang="en">
       <body className={brygada.className}>
         <a href="#main-content" className="skip">
-          Skip to content
+          skip to content
         </a>
         <header className="masthead">
-          <Link href="/">{AUTHOR_NAME}</Link>
+          <Link href="/">{lower(AUTHOR_NAME)}</Link>
           <nav aria-label="Main">
-            <Link href="/about">About</Link>
-            <Link href="/blog">Blog</Link>
+            <Link href="/about">about</Link>
+            <Link href="/blog">blog</Link>
             <a href="/Michal-Dohnal-CV.pdf">CV</a>
-            <a href={SOCIAL_LINKS.linkedin}>LinkedIn</a>
-            <a href={SOCIAL_LINKS.github}>GitHub</a>
+            <a href={SOCIAL_LINKS.linkedin}>linkedin</a>
+            <a href={SOCIAL_LINKS.github}>github</a>
           </nav>
         </header>
         {children}

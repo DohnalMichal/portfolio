@@ -11,6 +11,7 @@ import {
   SITE_URL,
   SOCIAL_LINKS,
 } from "@/lib/site";
+import { lower } from "@/lib/lower";
 
 export const metadata: Metadata = pageMetadata({
   description: DEFAULT_DESCRIPTION,
@@ -55,10 +56,11 @@ export default function Home() {
   return (
     <main id="main-content" className="home">
       <JsonLd data={STRUCTURED_DATA} />
-      <h1>{HEADLINE.replace("AI agents", "AI\u00a0agents")}</h1>
+      <h1>{lower(HEADLINE).replace("AI agents", "AI\u00a0agents")}</h1>
       <p className="intro">
-        I am a senior software engineer at Custom Ink. I write the brief, run
-        the agents and check what they make.
+        {lower(
+          "I am a senior software engineer at Custom Ink. I write the brief, run the agents and check what they make.",
+        )}
       </p>
       <Entries title="Work" items={WORK} />
       <Entries title="Projects" items={PROJECTS} />

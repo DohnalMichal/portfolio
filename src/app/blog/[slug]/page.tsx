@@ -5,6 +5,7 @@ import { Markdown } from "@/components/Markdown";
 import { ARTICLES, getArticleBySlug } from "@/data/articles";
 import { formatDate } from "@/lib/date";
 import { AUTHOR_NAME, pageMetadata, SITE_URL } from "@/lib/site";
+import { lower } from "@/lib/lower";
 
 type ArticlePageProps = {
   params: Promise<{
@@ -67,7 +68,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           },
         }}
       />
-      <time dateTime={date}>{formatDate(date)}</time>
+      <time dateTime={date}>{lower(formatDate(date))}</time>
       <article>
         <Markdown content={content} images={images} />
       </article>

@@ -1,4 +1,5 @@
 import { getImageProps, type StaticImageData } from "next/image";
+import { lower } from "@/lib/lower";
 
 /** Images at least this wide (px) may leave the text column for the full page. */
 const WIDE = 1600;
@@ -42,7 +43,7 @@ export const ArticleImage = ({
     <figure className={place}>
       {/* biome-ignore lint/performance/noImgElement: props come from next/image getImageProps */}
       <img {...props} alt={alt} />
-      {caption && <figcaption>{caption}</figcaption>}
+      {caption && <figcaption>{lower(caption)}</figcaption>}
     </figure>
   );
 };

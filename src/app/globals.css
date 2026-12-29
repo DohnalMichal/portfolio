@@ -47,8 +47,6 @@ body {
   font-size: var(--text);
   line-height: 1.5;
   text-rendering: optimizeLegibility;
-  /* A look, not the content: search engines and screen readers get real case. */
-  text-transform: lowercase;
 }
 h1,
 h2,
@@ -296,8 +294,6 @@ figcaption {
   margin: 0 0 0.5rem;
 }
 code {
-  /* Case has meaning in code. */
-  text-transform: none;
   font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: 0.8em;
 }

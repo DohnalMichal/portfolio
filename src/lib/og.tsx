@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { lower } from "@/lib/lower";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
@@ -34,7 +35,7 @@ export async function renderOgImage(title: string) {
             letterSpacing: "-0.025em",
           }}
         >
-          {title.toLowerCase()}
+          {lower(title)}
         </div>
       </div>
     ),

@@ -3,6 +3,7 @@ import type { StaticImageData } from "next/image";
 import ReactMarkdown, { type Components } from "react-markdown";
 import { ArticleImage } from "./ArticleImage";
 import { CodeBlock } from "./CodeBlock";
+import { lower } from "@/lib/lower";
 
 /** An article's images by the file name its Markdown uses, e.g. `![…](hero.webp)`. */
 export type ArticleImages = Record<string, StaticImageData>;
@@ -58,6 +59,18 @@ const languageOf = (code: Element) => {
     ? classes.map(String).find((c) => c.startsWith("language-"))
     : undefined;
   return /^language-(\w+)/.exec(name ?? "")?.[1];
+};
+
+/** Lowercases the prose; code keeps its case. */
+const rehypeLower = () => (tree: Root) => {
+  const visit = (node: Root | ElementContent) => {
+    if (node.type === "text") node.value = lower(node.value);
+    else if ("children" in node) {
+      if (node.type === "element" && node.tagName === "code") return;
+      for (const child of node.children) visit(child as ElementContent);
+    }
+  };
+  visit(tree);
 };
 
 function imageFrom(images: ArticleImages, src: unknown): StaticImageData {
@@ -131,7 +144,7 @@ export const Markdown = ({
   return (
     <ReactMarkdown
       components={componentsFor(images)}
-      rehypePlugins={[rehypeSections]}
+      rehypePlugins={[rehypeSections, rehypeLower]}
     >
       {content}
     </ReactMarkdown>
