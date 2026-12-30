@@ -1,11 +1,11 @@
 /**
- * "I", and abbreviations: two or more capitals or digits with at least one
- * capital (AI, MCP, 3D), also in the plural (APIs). Not the first half of a
- * hyphenated name (TP-Link).
+ * "I", the languages C and C#, and abbreviations: two or more capitals or
+ * digits with at least one capital (AI, MCP, 3D), also in the plural (APIs).
+ * Not the first half of a hyphenated name (TP-Link).
  */
-const KEEP = /\b(?:I|(?=\d*[A-Z])[A-Z\d]{2,}s?)\b(?!-[A-Z][a-z])/g;
+const KEEP = /\b(?:I|C|(?=\d*[A-Z])[A-Z\d]{2,}s?)\b(?!-[A-Z][a-z])/g;
 
-/** The site's voice: lowercase, except "I" and abbreviations. */
+/** The site's voice: lowercase, except "I", C, C# and abbreviations. */
 export function lower(text: string): string {
   let result = "";
   let end = 0;

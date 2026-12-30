@@ -24,7 +24,7 @@ export const WORK: Entry[] = [
   {
     name: "Direct",
     when: "2024–2026",
-    text: "Frontend Developer. I drove performance and modernization across customer-facing insurance products, through a company-wide rebrand.",
+    text: "Frontend Developer. I drove performance and modernization across customer-facing insurance products, through a company-wide rebrand, and built features for internal tools in Angular alongside React.",
   },
   {
     name: "Coders Lab",

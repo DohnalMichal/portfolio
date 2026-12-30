@@ -33,7 +33,12 @@ export default function AboutPage() {
       <h1>it started with a book from my father.</h1>
       <p className="intro">
         {lower(
-          "It was called “Creating Websites for Complete Beginners”, and I was in elementary school. I have been building software professionally since 2021.",
+          "It was called “Creating Websites for Complete Beginners”, and I was in elementary school. I kept coding all through my school years, the last four of them at a technical high school in Brno, where I specialized in graphics and web design.",
+        )}
+      </p>
+      <p className="intro">
+        {lower(
+          "Then I studied informatics at Masaryk University: algorithms, data structures, C, C#, Java, Python and Haskell. I took a developer job on the side, and after three semesters the job won. I have been building software professionally since 2021.",
         )}
       </p>
       <p className="intro">
