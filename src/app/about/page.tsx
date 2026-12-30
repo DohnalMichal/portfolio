@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Contact } from "@/components/Contact";
 import { JsonLd } from "@/components/JsonLd";
 import { AUTHOR_NAME, pageMetadata, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { lower } from "@/lib/lower";
@@ -45,6 +46,7 @@ export default function AboutPage() {
           "I used to row at national level. These days I lift weights, ride a Kawasaki Ninja 650 and take my coffee seriously.",
         )}
       </p>
+      <Contact />
     </main>
   );
 }

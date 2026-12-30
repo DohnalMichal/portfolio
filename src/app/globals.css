@@ -143,7 +143,8 @@ time,
 
 /* Home */
 .intro,
-.home section > ul {
+.home section > ul,
+.home address {
   max-width: calc(var(--axis) + var(--measure));
   padding-left: var(--axis);
 }
@@ -163,7 +164,11 @@ time,
 .home li + li {
   margin-top: 2.25rem;
 }
+.home address {
+  font-style: normal;
+}
 .home h3,
+.home address,
 .blog h2 {
   font-size: var(--title);
   line-height: 1.25;

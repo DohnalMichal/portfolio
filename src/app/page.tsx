@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Contact } from "@/components/Contact";
 import { Entries } from "@/components/Entries";
 import { JsonLd } from "@/components/JsonLd";
 import { PROJECTS, WORK } from "@/data/home";
@@ -64,6 +65,7 @@ export default function Home() {
       </p>
       <Entries title="Work" items={WORK} />
       <Entries title="Projects" items={PROJECTS} />
+      <Contact />
     </main>
   );
 }

@@ -10,6 +10,7 @@ export const HEADLINE =
   "I build software with AI agents, and tools that make them better at it.";
 export const DEFAULT_DESCRIPTION =
   "Michal Dohnal is a senior software engineer who builds software with AI agents, and tools that make them better at it. Projects, work and writing.";
+export const EMAIL = "hello@michaldohnal.dev";
 export const SOCIAL_LINKS = {
   linkedin: "https://www.linkedin.com/in/michal-dohnal/",
   github: "https://github.com/DohnalMichal",
