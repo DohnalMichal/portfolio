@@ -66,11 +66,11 @@ Start with step A and step B in parallel. Before that, send me a short plan with
 Why I wrote it this way:
 
 - **It gives the agent a role.** The main agent is an orchestrator. It does not build the furniture itself. It writes the shared rules, hands out work packages to subagents, and reviews and merges what they deliver.
-- **Contracts come first.** Before any parallel work, one agent fixes the coordinate system, the data formats and the interfaces. Twelve agents can then work at the same time without inventing twelve different ideas of where "left" is.
-- **It plans for later without building it now.** The real lamps were "Phase 2, not now", but every lamp already went through a device adapter with a fake implementation. Later, connecting the real lamps meant writing one new adapter, not changing the scene.
+- **Contracts come first.** Before any parallel work, one agent fixes the coordinate system, the data formats and the interfaces. Twelve agents can then work at the same time without inventing twelve different ideas of where “left” is.
+- **It plans for later without building it now.** The real lamps were “Phase 2, not now”, but every lamp already went through a device adapter with a fake implementation. Later, connecting the real lamps meant writing one new adapter, not changing the scene.
 - **It gives facts, not guesses.** Room areas from the floor plan, the measured ceiling height, product pages for real dimensions. I also told it which of my numbers were only rough guesses.
 - **It has checkpoints.** At fixed points the agent has to stop, show me screenshots, and wait for my answers.
-- **It says what "done" means**, in checks that can be measured.
+- **It says what “done” means**, in checks that can be measured.
 
 Then I started Claude Code in that folder and typed one line:
 
@@ -119,7 +119,7 @@ My answer was written like the brief, with headings and short rules:
 > - Live weather from a free keyless API such as Open-Meteo: cloud cover, rain, snow, fog.
 ```
 
-The compass fix became one of the most useful rules of the project. Nobody, human or agent, has to think about which way north is. The code says "the kitchen wall" and "the street wall". Only the sun calculation uses real compass directions.
+The compass fix became one of the most useful rules of the project. Nobody, human or agent, has to think about which way north is. The code says “the kitchen wall” and “the street wall”. Only the sun calculation uses real compass directions.
 
 ## Step 4: Short Prompts for Small Things
 
@@ -136,13 +136,13 @@ After the brief, most of my messages were short. Here are three of them, tidied 
 > [Image #1] Make this panel prettier and give it more room to breathe. Put the separate controls for the HEKTAR pendants, the FADO lamp and the kitchen LED strip behind an accordion. I'll open it when I want to set one of them on its own.
 ```
 
-I like the first one most. I described what I saw and what I wanted, not how to do it. The agent's answer was better than the obvious one: instead of a shadow map for every lamp, the lighting shader now knows the walls of each room, so a lamp lights only the room it stands in. It is cheaper, and the light never leaks through a wall again.
+I like the first one most. I described what I saw and what I wanted, not how to do it. The agent’s answer was better than the obvious one: instead of a shadow map for every lamp, the lighting shader now knows the walls of each room, so a lamp lights only the room it stands in. It is cheaper, and the light never leaks through a wall again.
 
-The second one is how I used subagents day to day: one message, several independent jobs, each in its own subagent, so they ran at the same time and didn't touch each other's files. The third one is the quickest way to explain anything visual: a screenshot and one sentence about what should change.
+The second one is how I used subagents day to day: one message, several independent jobs, each in its own subagent, so they ran at the same time and didn’t touch each other’s files. The third one is the quickest way to explain anything visual: a screenshot and one sentence about what should change.
 
 ## Step 5: Make It Look Like Home
 
-A model of a flat can look like an architect's drawing or like a home. I wanted a home. The agent wrote a style guide, and every part of the scene uses one shared style module: rounded "chunky" blocks instead of sharp boxes, soft matte materials, and a palette sampled from my photos. There are no downloaded models and no textures. Every object is built from simple shapes in code, at its real size, taken from the product pages where they exist.
+A model of a flat can look like an architect’s drawing or like a home. I wanted a home. The agent wrote a style guide, and every part of the scene uses one shared style module: rounded “chunky” blocks instead of sharp boxes, soft matte materials, and a palette sampled from my photos. There are no downloaded models and no textures. Every object is built from simple shapes in code, at its real size, taken from the product pages where they exist.
 
 The small things make it mine: Inky, the red plush octopus on my desk, the LEGO Concorde and Ducati on the kitchen cabinets, the turntable, the coffee-bag collage, wine bottles, records, and plants that sway a little.
 
@@ -153,28 +153,28 @@ The small things make it mine: Inky, the red plush octopus on my desk, the LEGO 
 
 ## Step 6: The Real Sun and Weather
 
-The sun and moon positions come from the date, the time and the flat's location. The weather comes from a free weather API. Because my windows face north, the light is mostly soft sky light, and the walls show the time of day, from daylight to a low warm sun on summer evenings and lamplight after dark. Rain, snow and fog fall outside the windows.
+The sun and moon positions come from the date, the time and the flat’s location. The weather comes from a free weather API. Because my windows face north, the light is mostly soft sky light, and the walls show the time of day, from daylight to a low warm sun on summer evenings and lamplight after dark. Rain, snow and fog fall outside the windows.
 
 ## Step 7: From Virtual Lamps to Real Ones
 
-A website on Vercel cannot reach the devices on my home network. So the agent wrote a small "home bridge": a Node.js program, without any npm packages, that runs on a computer at home. It talks to the IKEA DIRIGERA hub through its local API (you pair it by pressing the button under the hub) and to a TP-Link Tapo LED strip through TP-Link's local protocol, which is not documented and was built from what the community has worked out.
+A website on Vercel cannot reach the devices on my home network. So the agent wrote a small “home bridge”: a Node.js program, without any npm packages, that runs on a computer at home. It talks to the IKEA DIRIGERA hub through its local API (you pair it by pressing the button under the hub) and to a TP-Link Tapo LED strip through TP-Link’s local protocol, which is not documented and was built from what the community has worked out.
 
 Because of the adapter from the brief, the scene did not change. The app swapped the fake adapter for the bridge adapter with one setting.
 
-Real devices need real safety rules, and I wrote them into the project's `CLAUDE.md`, which every agent reads:
+Real devices need real safety rules, and I wrote them into the project’s `CLAUDE.md`, which every agent reads:
 
 - Never click a real light switch in an automated test.
 - Never ask for a password in the chat. I type the TP-Link account myself, in my own terminal.
 - Never retry a refused Tapo login, because the device locks itself after a few wrong attempts.
 
-Then came the fun part: all lights on with one colour, mood presets, automations ("from 20:00 fade from orange to red, off at 23:00"), and "now playing" from Spotify on the model's TV, with the speaker woofers pumping while music plays.
+Then came the fun part: all lights on with one colour, mood presets, automations (“from 20:00 fade from orange to red, off at 23:00”), and “now playing” from Spotify on the model’s TV, with the speaker woofers pumping while music plays.
 
 The screenshots here come from a copy of the app with simulated lamps, so nothing in my flat switched while I took them. On my phone the same panel sits under the model, so the site is also my light remote.
 
 ![The lights panel: All on and All off, colour presets for all smart lights, brightness, warmth and colour sliders, and a switch for each living-room lamp.](lights-panel.webp "The lights panel.")
 ![The automation editor: Evening glow, 20:00 orange at 45 %, 23:00 red at 35 %, then off, every day, for all smart lights.](automation.webp "An automation.")
 
-Not everything worked. I also wanted the Dyson air purifier. Its local connection needs credentials that only Dyson's cloud account gives out, and the sign-in kept refusing us. I even told the agent "don't come back to me unless the Dyson is connected". It still isn't. Some walls are outside the code.
+Not everything worked. I also wanted the Dyson air purifier. Its local connection needs credentials that only Dyson’s cloud account gives out, and the sign-in kept refusing us. I even told the agent “don’t come back to me unless the Dyson is connected”. It still isn’t. Some walls are outside the code.
 
 ## Step 8: Placement Is Data
 
@@ -184,7 +184,7 @@ Every object in the flat is one entry in a JSON file: type, position, rotation, 
 
 ## Step 9: Measure, Then Optimize
 
-"It feels slow" is a fine way to start, but not a way to finish. The agent wrote a performance script that opens the app in a real browser on the Mac's GPU and reports draw calls, triangles and frame time for fixed views. Every optimization had to show numbers before and after, and screenshots to prove that the picture did not change.
+“It feels slow” is a fine way to start, but not a way to finish. The agent wrote a performance script that opens the app in a real browser on the Mac’s GPU and reports draw calls, triangles and frame time for fixed views. Every optimization had to show numbers before and after, and screenshots to prove that the picture did not change.
 
 - **First pass:** a frame went from 30 ms to 14 ms in the overview, and from 45 ms to 15 ms from the sofa at night. The scene was ready in 1 second instead of 4.5.
 - **Second pass:** furniture that never moves is merged into one draw call per material, small parts cast no shadows, and shadows are redrawn at most eight times a second. The overview went from 1,823 draw calls to 966, and a full shadow update from 4,003 to 1,777.
@@ -196,11 +196,11 @@ An agent that built something is not the best judge of it. So I asked for an ind
 
 ## What I Learned
 
-1. **The brief is the product.** Time spent on the brief saves days of corrections. Write down facts, constraints and what "done" means.
-2. **Give the agent a role and checkpoints.** "You are the orchestrator, stop at Checkpoint 1 and wait for me" works better than "build me an app".
+1. **The brief is the product.** Time spent on the brief saves days of corrections. Write down facts, constraints and what “done” means.
+2. **Give the agent a role and checkpoints.** “You are the orchestrator, stop at Checkpoint 1 and wait for me” works better than “build me an app”.
 3. **Contracts first, then parallel work.** Shared types and rules let many agents work at once without collisions.
-4. **Your mistakes become the code's mistakes.** Check the first results early, while a correction is still cheap.
-5. **Describe what you see, not how to fix it.** "Lights should stay in their rooms" gave a better solution than I would have asked for.
+4. **Your mistakes become the code’s mistakes.** Check the first results early, while a correction is still cheap.
+5. **Describe what you see, not how to fix it.** “Lights should stay in their rooms” gave a better solution than I would have asked for.
 6. **Ask for numbers.** Performance work without before-and-after measurements is guessing.
 7. **Write the safety rules down.** Real lamps, real passwords and real music need rules that every agent reads.
 

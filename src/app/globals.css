@@ -8,12 +8,23 @@
 :root {
   --quiet: #666;
   --display: clamp(2.375rem, 0.9rem + 6.3vw, 5.25rem);
+  --display-leading: 1.08;
+  --display-tracking: -0.02em;
   --title: 1.625rem;
-  --text: 1.1875rem;
+  --text: 1.0625rem;
+  --caption: 0.9375rem;
   --gutter: 1.5rem;
   --page: 68rem;
   --measure: 40rem;
   --axis: 0px;
+}
+@media (min-width: 40rem) {
+  :root {
+    --display-leading: 1.02;
+    --display-tracking: -0.03em;
+    --text: 1.1875rem;
+    --caption: 1rem;
+  }
 }
 @media (min-width: 60rem) {
   :root {
@@ -45,6 +56,9 @@ html {
 }
 body {
   font-size: var(--text);
+  /* The font is variable: small and grey text is set slightly heavier, so it
+     looks as dark as the large type at 400. */
+  font-weight: 420;
   line-height: 1.5;
   text-rendering: optimizeLegibility;
 }
@@ -124,8 +138,8 @@ main {
 main > h1,
 .article h1 {
   font-size: var(--display);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
 }
 main > h1 {
   margin-top: clamp(4rem, 13vh, 9rem);
@@ -139,6 +153,7 @@ main ul {
 time,
 .when {
   color: var(--quiet);
+  font-weight: 440;
 }
 
 /* Home */
@@ -166,6 +181,7 @@ time,
 }
 .home address {
   font-style: normal;
+  font-weight: 400;
 }
 .home h3,
 .home address,
@@ -289,7 +305,8 @@ time,
 figcaption {
   margin-top: 0.625rem;
   color: var(--quiet);
-  font-size: 1rem;
+  font-size: var(--caption);
+  font-weight: 450;
   line-height: 1.4;
 }
 .wide > figcaption {
@@ -301,6 +318,7 @@ figcaption {
 code {
   font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: 0.8em;
+  font-weight: 400;
 }
 pre {
   padding: 1.25rem;
